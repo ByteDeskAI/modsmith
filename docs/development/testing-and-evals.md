@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-12T20:25:00Z"
-stale_after: "2027-06-12T20:25:00Z"
+  at: "2026-12-12T21:03:03Z"
+stale_after: "2027-06-12T21:03:03Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -110,6 +110,7 @@ When a new Claude Code build ships or community mods change:
 - **GitHub Actions (`.github/workflows/`)**:
   - `ci.yml` — Verifies no `dist/`, `bin/`, `node_modules/`, `snapshots/`, or `.tgz` is tracked, runs `npm ci && npm run build && npm test`, strict-validates `vendor.json` `output[]`, and runs `claude plugin test .`.
   - `deploy-site.yml` — Validates `site/deploy.config.json`, OKF `docs/`, and rulebook sync, builds `site/`, and deploys version-tagged static assets to Cloudflare (`modsmith.helms.ai`).
+  - Helms AI Site Sync uses the `HELMS_SITE_APP_PRIVATE_KEY` Actions secret to request a token for this repository only. When adding a site, grant the repository access to both the app installation and the organization secret.
   - `sync-ryanhelms-deps.yml` checks both the repository root and `site/` on package notifications, daily and on manual runs. The workflow generator preserves `orgDeps.dirs` and `orgDeps.commitMode` from `site/deploy.config.json`. For each affected directory, the workflow refreshes the lockfile and runs available type checks, tests and builds. In `direct` mode it pushes updates to `main` only after verification succeeds and GitHub issues an App token. Otherwise it opens or updates a pull request for review.
   - `vendor.yml` — Vendors built `vendor.json` `output[]` paths into `ryanhelms/marketplace` when `.claude-plugin/plugin.json` version changes.
 
