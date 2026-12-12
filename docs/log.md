@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 
+- Updated the [website configuration](development/testing-and-evals.md) to point to `Helms-AI/modsmith` after the GitHub transfer.
 - Updated [Testing, Evals & Maintenance](development/testing-and-evals.md) to cover the shared Helms design, locally hosted fonts and licenses, and optional guide navigation and search.
 - Documented the dependency sync dry run, how failed lookups leave both manifests unchanged, and when the workflow opens a pull request instead of pushing a verified update with a GitHub App token.
 - Aligned the local dependency preview with the workflow. Both check the repository root and `site/`. Regenerating the workflow preserves that scope and `direct` mode.

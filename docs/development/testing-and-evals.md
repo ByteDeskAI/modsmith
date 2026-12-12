@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-12T16:21:45Z"
-stale_after: "2027-06-12T16:21:45Z"
+  at: "2026-12-12T18:52:58Z"
+stale_after: "2027-06-12T18:52:58Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -29,6 +29,8 @@ npm run check:rules    # Verify .rules/ projections are in sync
 ```
 
 ### Documentation Portal (`site/package.json`, Node `>=22`)
+
+Use [Helms-AI/modsmith](https://github.com/Helms-AI/modsmith) as the repository in both `site/plugin.site.json` and `site/deploy.config.json`. The shared packages still use the `@ryanhelms` scope.
 
 ```bash
 NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci
