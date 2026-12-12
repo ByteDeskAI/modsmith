@@ -6,7 +6,7 @@
   "summary": "Source-rated OKF mod knowledge bundle (199 concepts), 17-tool MCP server with live Claude Code build inspection and 9 interactive MCP App view URIs, Mod Studio /mods pane, 10 skills, 2 agents, and a read-only Cloudflare Worker for claude.ai.",
   "marketplace": "ryanhelms/marketplace",
   "marketplaceAlias": "ryanhelms",
-  "repository": "https://github.com/ryanhelms/modsmith",
+  "repository": "https://github.com/Helms-AI/modsmith",
   "license": "MIT",
   "customDomain": "modsmith.helms.ai",
   "harnesses": [
