@@ -20,7 +20,7 @@
 //     address. A refused request says so.
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { Library } from "@ryanhelms/okf";
+import type { Library } from "@helms-ai/okf";
 
 import shippedManifest from "../api/manifest.json" with { type: "json" };
 import type { ApiNames } from "../server/api/types.ts";

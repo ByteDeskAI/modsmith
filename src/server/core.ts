@@ -10,8 +10,8 @@
 // Nothing here may import node:fs, node:child_process or the Keychain code,
 // even indirectly: the Worker bundles this file. test/worker.spec.ts checks it.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { Library } from "@ryanhelms/okf";
-import type { ViewHtml } from "@ryanhelms/mcp-kit/apps";
+import type { Library } from "@helms-ai/okf";
+import type { ViewHtml } from "@helms-ai/mcp-kit/apps";
 
 import type { ApiNames, TypesFile } from "./api/types.ts";
 import type { Catalog } from "./catalog/client.ts";

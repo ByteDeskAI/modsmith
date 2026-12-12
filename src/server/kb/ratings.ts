@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { Concept } from "@ryanhelms/okf";
+import type { Concept } from "@helms-ai/okf";
 import { parse } from "yaml";
 
 import type { Rating, RatingSource } from "./rating.ts";

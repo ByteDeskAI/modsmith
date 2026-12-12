@@ -10,8 +10,8 @@
  * - A web link goes through the host (ui/open-link).
  */
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { failureText, viewState } from "@ryanhelms/mcp-kit/view";
-import { useConnectedView, useToolResult } from "@ryanhelms/mcp-kit/view/react";
+import { failureText, viewState } from "@helms-ai/mcp-kit/view";
+import { useConnectedView, useToolResult } from "@helms-ai/mcp-kit/view/react";
 import { useCallback, useState } from "react";
 
 import type { SignInData, ViewData } from "../../contract/mod-views.ts";

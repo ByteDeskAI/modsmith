@@ -1,4 +1,4 @@
-// modsmith's MCP App views, registered through @ryanhelms/mcp-kit.
+// modsmith's MCP App views, registered through @helms-ai/mcp-kit.
 //
 // Each view tool is a view spec in its tools/ file: the same text answer as
 // before as the summary, the same answer as data for the view, and the kit's
@@ -12,7 +12,7 @@
 // kit does (input validation, the data check against the outputSchema, the
 // budgets, the resource, the other invariants) is untouched.
 import type { McpServer, RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { type AnyView, type RegisteredViews, type ViewHtml, type ViewSet, defineView, prepareViews } from "@ryanhelms/mcp-kit/apps";
+import { type AnyView, type RegisteredViews, type ViewHtml, type ViewSet, defineView, prepareViews } from "@helms-ai/mcp-kit/apps";
 
 //
 // This file imports no tool that needs the local machine, so the remote Worker

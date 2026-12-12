@@ -6,8 +6,8 @@ status: stable
 tags: [reference, mcp, tools, views, scaffold, api-lookup]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-10T22:35:00Z"
-stale_after: "2027-06-10T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # MCP Tools & Views
@@ -82,7 +82,7 @@ If no file exists yet, load Claude Code's bundled `plugin-authoring` skill once 
 
 ## Interactive MCP App Views (`ui://mods/<slug>/v1`)
 
-All 9 view URIs are declared in `src/contract/mod-views.ts` (`VIEW_PREFIX = "mods"`, `VIEW_MAJOR = 1`), registered through `@ryanhelms/mcp-kit/apps` (`src/server/views/register.ts`), and served from one single-file React bundle (`dist/apps/mods.html`):
+All 9 view URIs are declared in `src/contract/mod-views.ts` (`VIEW_PREFIX = "mods"`, `VIEW_MAJOR = 1`), registered through `@helms-ai/mcp-kit/apps` (`src/server/views/register.ts`), and served from one single-file React bundle (`dist/apps/mods.html`):
 
 | View URI | Tool | Scope | Purpose |
 | :--- | :--- | :--- | :--- |

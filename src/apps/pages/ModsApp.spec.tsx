@@ -2,9 +2,9 @@
 // tools answer, the loading and failed states, and each control's message to
 // the host.
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { type ConnectedView, connectView } from "@ryanhelms/mcp-kit/view";
-import { ViewProvider } from "@ryanhelms/mcp-kit/view/react";
-import { type FakeHost, checkPendingSkeleton, linkedFakeHost } from "@ryanhelms/mcp-kit/testing/host";
+import { type ConnectedView, connectView } from "@helms-ai/mcp-kit/view";
+import { ViewProvider } from "@helms-ai/mcp-kit/view/react";
+import { type FakeHost, checkPendingSkeleton, linkedFakeHost } from "@helms-ai/mcp-kit/testing/host";
 import { act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";

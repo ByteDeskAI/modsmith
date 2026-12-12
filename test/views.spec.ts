@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { callView, readViewResource } from "@ryanhelms/mcp-kit/testing";
+import { callView, readViewResource } from "@helms-ai/mcp-kit/testing";
 import type { z } from "zod/v4";
 
 import {

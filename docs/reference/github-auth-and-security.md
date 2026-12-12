@@ -6,8 +6,8 @@ status: stable
 tags: [reference, security, github, auth, network, attribution]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-10T22:35:00Z"
-stale_after: "2027-06-10T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # GitHub Auth & Security
@@ -37,7 +37,7 @@ Calling `github_login`:
 | `GITHUB_TOKEN`, `GH_TOKEN` | Local MCP server (`GitHubAuth`) | Highest-priority GitHub API token for `find_capability` and higher API rate limits |
 | `MODSMITH_GITHUB_CLIENT_ID` | Local MCP server (`github_login`) | Enables OAuth device-flow sign-in when `gh` is not installed |
 | `MODSMITH_TYPES_FILE` | Local MCP server (`api_lookup`, `api_drift`) | Explicit path to a `claude-code.d.ts` file, overriding automatic discovery |
-| `NODE_AUTH_TOKEN` | Development & CI (`npm ci`) | GitHub Packages `read:packages` token for `@ryanhelms/*` dependencies |
+| `NODE_AUTH_TOKEN` | Development & CI (`npm ci`) | GitHub Packages `read:packages` token for `@helms-ai/*` dependencies |
 
 ## Network Boundary (`src/server/net.ts`)
 

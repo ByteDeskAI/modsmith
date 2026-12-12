@@ -1,5 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { McpKitError } from "@ryanhelms/mcp-kit";
+import { McpKitError } from "@helms-ai/mcp-kit";
 
 import { NeedsTokenError } from "../github/client.ts";
 import { NetError, redact } from "../net.ts";

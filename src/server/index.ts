@@ -6,7 +6,7 @@
 //   MODSMITH_TYPES_FILE          a claude-code.d.ts to read instead of finding the live one
 import { fileURLToPath } from "node:url";
 
-import { runStdio } from "@ryanhelms/mcp-kit/transport";
+import { runStdio } from "@helms-ai/mcp-kit/transport";
 
 import { createServer } from "./server.ts";
 

@@ -6,8 +6,8 @@ status: stable
 tags: [overview, modsmith, claude-code, mods, okf, source-tiers]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-10T22:35:00Z"
-stale_after: "2027-06-10T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Modsmith Overview
@@ -54,7 +54,7 @@ claude plugin install modsmith@ryanhelms
 
 ### Local Development Checkout
 
-Dependencies under `@ryanhelms/` are hosted on GitHub Packages and require a token with `read:packages`:
+Dependencies under `@helms-ai/` are hosted on GitHub Packages and require a token with `read:packages`:
 
 ```bash
 NODE_AUTH_TOKEN=$(gh auth token) npm ci

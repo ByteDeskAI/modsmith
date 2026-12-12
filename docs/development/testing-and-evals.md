@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-12T18:52:58Z"
-stale_after: "2027-06-12T18:52:58Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -30,7 +30,7 @@ npm run check:rules    # Verify .rules/ projections are in sync
 
 ### Documentation Portal (`site/package.json`, Node `>=22`)
 
-Use [Helms-AI/modsmith](https://github.com/Helms-AI/modsmith) as the repository in both `site/plugin.site.json` and `site/deploy.config.json`. The shared packages still use the `@ryanhelms` scope.
+Use [Helms-AI/modsmith](https://github.com/Helms-AI/modsmith) as the repository in both `site/plugin.site.json` and `site/deploy.config.json`. The shared packages use the `@helms-ai` scope.
 
 ```bash
 NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci
@@ -42,7 +42,7 @@ npm --prefix site run build
 npm --prefix site run hooks:install   # Activates git core.hooksPath=.githooks
 ```
 
-The portal uses the Helms design system from `@ryanhelms/tokens` and `@ryanhelms/ui`, with `@ryanhelms/docs` serving the documentation browser at `/docs`. The build includes local WOFF2 files and license notices for Space Grotesk, Geist, and Geist Mono. `site/src/DesignSystem.spec.ts` checks the stylesheet order, keyboard focus, reduced motion, and font assets.
+The portal uses the Helms design system from `@helms-ai/tokens` and `@helms-ai/ui`, with `@helms-ai/docs` serving the documentation browser at `/docs`. The build includes local WOFF2 files and license notices for Space Grotesk, Geist, and Geist Mono. `site/src/DesignSystem.spec.ts` checks the stylesheet order, keyboard focus, reduced motion, and font assets.
 
 Modsmith keeps its standard landing page by default. Passing a `GuideExtension` to `App` adds local pages and combines their search results with the documentation. The guide and docs share navigation and the selected theme.
 
@@ -54,7 +54,7 @@ From the repository root, use a GitHub Packages token with `read:packages` acces
 NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site run sync:deps -- --dry-run
 ```
 
-The updater reads `orgDeps.dirs` from `site/deploy.config.json` and checks eligible `@ryanhelms/*` dependencies in both `package.json` and `site/package.json`. It resolves every package before writing either manifest. If a lookup fails or returns an invalid version, the command exits with an error and leaves both manifests unchanged.
+The updater reads `orgDeps.dirs` from `site/deploy.config.json` and checks eligible `@helms-ai/*` dependencies in both `package.json` and `site/package.json`. It resolves every package before writing either manifest. If a lookup fails or returns an invalid version, the command exits with an error and leaves both manifests unchanged.
 
 ## Test Isolation Convention (`*.spec.ts` vs. `*.test.ts`)
 
@@ -69,8 +69,8 @@ The updater reads `orgDeps.dirs` from `site/deploy.config.json` and checks eligi
 `npm test` runs five stages in sequence:
 
 1. `npm run typecheck` — Checks root `tsconfig.json` and `src/apps/tsconfig.json`.
-2. `node scripts/okf-check.mjs` — Validates the 199-concept `knowledge/` bundle with `@ryanhelms/okf`.
-3. `node scripts/check-deps.mjs` — Confirms every locked dependency comes solely from `registry.npmjs.org` or `@ryanhelms/*` on `npm.pkg.github.com` (pass `--fresh` with `NODE_AUTH_TOKEN` to test a clean clone + `npm ci` + `npm run build`).
+2. `node scripts/okf-check.mjs` — Validates the 199-concept `knowledge/` bundle with `@helms-ai/okf`.
+3. `node scripts/check-deps.mjs` — Confirms every locked dependency comes solely from `registry.npmjs.org` or `@helms-ai/*` on `npm.pkg.github.com` (pass `--fresh` with `NODE_AUTH_TOKEN` to test a clean clone + `npm ci` + `npm run build`).
 4. `node --test test/*.spec.ts` — Runs all offline server, auth, catalog, net, view, Worker, and deterministic eval suites.
 5. `vitest run --config src/apps/vite.config.ts` — Tests the single-file React MCP App views.
 

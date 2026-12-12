@@ -6,8 +6,8 @@ status: stable
 tags: [architecture, mcp, cloudflare-worker, build, streamable-http]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-10T22:35:00Z"
-stale_after: "2027-06-10T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Server & Worker Architecture
@@ -18,10 +18,10 @@ Modsmith splits its MCP server into a runtime-neutral core (`src/server/core.ts`
 
 `createCoreServer` registers all tools and MCP App views that require no local filesystem, child processes, or saved credentials:
 
-- Knowledge tools (`kb_search`, `kb_read`) backed by `@ryanhelms/okf`
+- Knowledge tools (`kb_search`, `kb_read`) backed by `@helms-ai/okf`
 - Catalog discovery (`find_similar`, `search_mods`, `get_mod`, `browse_new`, `compare_mods`, `capability_matrix`)
 - Source inspection & attribution (`mod_source`, `extract_technique`)
-- Interactive view registration via `@ryanhelms/mcp-kit/apps` (`src/server/views/register.ts`)
+- Interactive view registration via `@helms-ai/mcp-kit/apps` (`src/server/views/register.ts`)
 
 Nothing imported by `core.ts` may import `node:fs`, `node:child_process`, or macOS Keychain helpers (verified in `test/worker.spec.ts`), allowing the Worker bundle to run cleanly on Cloudflare Workers.
 
@@ -60,7 +60,7 @@ Configured in root `wrangler.jsonc` (`name: "modsmith-mcp"`, `main: "src/worker/
 
 1. `dist/apps/mods.html` — Single-file Vite + `vite-plugin-singlefile` React app serving all 9 `ui://mods/<view>/v1` views. Verified against `src/apps/view-budget.json` (**768 KB raw / 210 KB gzipped** maximum), valid `<!doctype html>`, `<html lang>`, `<title>`, and zero external `<script src>`, `<link rel="stylesheet">`, or remote CSS `@import` URLs.
 2. `dist/server.mjs` — Bundled ESM stdio MCP server (`esbuild`, `target: "node22"`, injecting `__MODSMITH_VERSION__` from `.claude-plugin/plugin.json`).
-3. `dist/kb-index.json` — Prebuilt OKF search index generated from `knowledge/` via `@ryanhelms/okf`.
+3. `dist/kb-index.json` — Prebuilt OKF search index generated from `knowledge/` via `@helms-ai/okf`.
 
 Running `npm run build:worker` passes `--worker` to `build.mjs`, additionally writing `dist-worker/kb.txt` (concepts, folder descriptions, search index, and ratings) and dry-run bundling the Worker with `wrangler deploy --dry-run --outdir dist-worker/bundle`. Run locally at `http://127.0.0.1:8787/mcp` with `npm run dev:worker`.
 

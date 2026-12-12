@@ -25,7 +25,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
-import { buildIndexFile } from "@ryanhelms/okf";
+import { buildIndexFile } from "@helms-ai/okf";
 import { build as viteBuild } from "vite";
 
 const root = dirname(fileURLToPath(import.meta.url));

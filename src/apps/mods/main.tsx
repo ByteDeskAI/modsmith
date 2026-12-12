@@ -1,9 +1,9 @@
-import { connectView } from "@ryanhelms/mcp-kit/view";
-import { ViewProvider } from "@ryanhelms/mcp-kit/view/react";
+import { connectView } from "@helms-ai/mcp-kit/view";
+import { ViewProvider } from "@helms-ai/mcp-kit/view/react";
 import { createRoot } from "react-dom/client";
 
 // The kit's tokens, in both themes; the host's style variables override them.
-import "@ryanhelms/mcp-kit/view/tokens.css";
+import "@helms-ai/mcp-kit/view/tokens.css";
 import "../styles.css";
 import { ModsApp } from "../pages/ModsApp.tsx";
 import { VIEW } from "../view.config.ts";

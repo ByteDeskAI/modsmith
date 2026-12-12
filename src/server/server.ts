@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { ViewHtml } from "@ryanhelms/mcp-kit/apps";
-import { createKnowledgeBase } from "@ryanhelms/okf/kb/knowledge-base";
+import type { ViewHtml } from "@helms-ai/mcp-kit/apps";
+import { createKnowledgeBase } from "@helms-ai/okf/kb/knowledge-base";
 
 import shippedManifest from "../api/manifest.json" with { type: "json" };
 import { type ApiNames, type TypesFile, loadTypes } from "./api/types.ts";

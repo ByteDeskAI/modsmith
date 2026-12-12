@@ -2,7 +2,7 @@
 // folder descriptions, the search index and each concept's rating, in one
 // JSON text that build.mjs --worker writes (kb-build.ts). The Worker has no
 // files to read, so it opens the library from this instead of from knowledge/.
-import { type Concept, Library, SearchEngine, type SearchIndexData } from "@ryanhelms/okf";
+import { type Concept, Library, SearchEngine, type SearchIndexData } from "@helms-ai/okf";
 
 import type { Rating } from "../server/kb/rating.ts";
 

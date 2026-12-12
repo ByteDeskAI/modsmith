@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Checks the knowledge bundle with @ryanhelms/okf, the engine the server's
+// Checks the knowledge bundle with @helms-ai/okf, the engine the server's
 // kb tools use: node scripts/okf-check.mjs [bundle-dir] [--json]
 // Exit 0 with no errors (a stale concept is only a warning), 1 with errors,
 // 2 for a usage error or a missing bundle.
-import { BundleNotFoundError, checkBundleAt, formatReport } from "@ryanhelms/okf";
+import { BundleNotFoundError, checkBundleAt, formatReport } from "@helms-ai/okf";
 
 const args = process.argv.slice(2);
 const json = args.includes("--json");

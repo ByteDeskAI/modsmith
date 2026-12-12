@@ -1,7 +1,7 @@
 {
   "name": "modsmith",
   "displayName": "Modsmith",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "headline": "Build and validate Claude Code mods with live API drift checks",
   "summary": "Source-rated OKF mod knowledge bundle (199 concepts), 17-tool MCP server with live Claude Code build inspection and 9 interactive MCP App view URIs, Mod Studio /mods pane, 10 skills, 2 agents, and a read-only Cloudflare Worker for claude.ai.",
   "marketplace": "ryanhelms/marketplace",
@@ -76,6 +76,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.2.4",
+      "date": "2026-12-12",
+      "summary": "Load OKF and MCP Kit from the Helms AI GitHub Packages registry and verify their sources on clean installs."
+    },
     {
       "version": "0.2.3",
       "date": "2026-12-12",

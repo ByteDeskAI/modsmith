@@ -1,4 +1,4 @@
-import type { ViewDefinition, ViewHtml } from "@ryanhelms/mcp-kit/apps";
+import type { ViewDefinition, ViewHtml } from "@helms-ai/mcp-kit/apps";
 
 import type { ApiNames, TypesFile } from "../api/types.ts";
 import type { Catalog } from "../catalog/client.ts";

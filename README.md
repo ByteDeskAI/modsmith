@@ -128,7 +128,7 @@ claude plugin install modsmith@ryanhelms
 
 ## Develop
 
-Dependencies under `@ryanhelms/` come from GitHub Packages, which needs a token even for public packages. Use any GitHub token with `read:packages`:
+Dependencies under `@helms-ai/` come from GitHub Packages, which needs a token even for public packages. Use any GitHub token with `read:packages`:
 
 ```bash
 NODE_AUTH_TOKEN=$(gh auth token) npm ci

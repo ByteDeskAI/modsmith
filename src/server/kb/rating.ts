@@ -2,7 +2,7 @@
 // the local server reads ratings from the bundle's files (ratings.ts), the
 // remote Worker from a table built at build time.
 
-import type { Concept } from "@ryanhelms/okf";
+import type { Concept } from "@helms-ai/okf";
 
 export interface Rating {
   tier: string | null;

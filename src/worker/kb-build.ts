@@ -1,6 +1,6 @@
 // Build time only (Node): turns knowledge/ into the Worker's knowledge data.
 // build.mjs --worker and test/worker.spec.ts call it.
-import { buildSearchIndex, loadBundle, openLibrary } from "@ryanhelms/okf";
+import { buildSearchIndex, loadBundle, openLibrary } from "@helms-ai/okf";
 
 import { Ratings } from "../server/kb/ratings.ts";
 import { KB_DATA_FORMAT, type KbData } from "./kb-data.ts";

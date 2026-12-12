@@ -1,7 +1,7 @@
 {
   "name": "modsmith",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Build-time only. Installers run dist/, which bundles every dependency.",
   "type": "module",
   "engines": {
@@ -26,8 +26,8 @@
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "2.0.4",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@ryanhelms/mcp-kit": "0.1.1",
-    "@ryanhelms/okf": "0.1.2",
+    "@helms-ai/mcp-kit": "0.2.0",
+    "@helms-ai/okf": "0.1.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "yaml": "2.9.1",

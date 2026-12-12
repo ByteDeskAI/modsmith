@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 
+- Version 0.2.4 updates [package setup](development/testing-and-evals.md) to use the `@helms-ai` scope on GitHub Packages. Other dependencies continue to install from npm. Website provisioning now uses `Helms-AI/plugin-deploy-vault`.
 - [Version 0.2.3](development/testing-and-evals.md) — Updated the plugin and website repository links to Helms-AI/modsmith after the transfer.
 - Updated the [website configuration](development/testing-and-evals.md) to point to `Helms-AI/modsmith` after the GitHub transfer.
 - Updated [Testing, Evals & Maintenance](development/testing-and-evals.md) to cover the shared Helms design, locally hosted fonts and licenses, and optional guide navigation and search.
