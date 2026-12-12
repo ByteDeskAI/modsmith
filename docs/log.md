@@ -1,5 +1,11 @@
 # Documentation Log
 
+## 2026-12-12
+
+- Updated [Testing, Evals & Maintenance](development/testing-and-evals.md) to cover the shared Helms design, locally hosted fonts and licenses, and optional guide navigation and search.
+- Documented the dependency sync dry run, how failed lookups leave both manifests unchanged, and when the workflow opens a pull request instead of pushing a verified update with a GitHub App token.
+- Aligned the local dependency preview with the workflow. Both check the repository root and `site/`. Regenerating the workflow preserves that scope and `direct` mode.
+
 ## 2026-12-10
 
 - Migrated canonical rulebook subscription to `ryanhelms/plugin-site-rulebook-hub` (`plugin-full` pack) and wired `.githooks/pre-commit` with `site/scripts/check-docs-precommit.mjs` (`check:rules`, `check:precommit`, `hooks:install`).

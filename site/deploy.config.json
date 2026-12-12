@@ -47,7 +47,7 @@
       ".",
       "site"
     ],
-    "commitMode": "pr"
+    "commitMode": "direct"
   },
   "vault": {
     "repository": "ryanhelms/plugin-deploy-vault",

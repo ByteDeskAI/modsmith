@@ -1,13 +1,13 @@
 ---
 type: Playbook
 title: Testing, Evals & Maintenance
-description: Local build commands, test isolation between *.spec.ts and hooks/*.test.ts(x), evaluation suites, capability/manifest refresh scripts, and pre-commit docs-sync checks.
+description: Build and test Modsmith, check the documentation portal, preview shared package updates, and maintain evaluation suites and API data.
 status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-10T22:35:00Z"
-stale_after: "2027-06-10T00:00:00Z"
+  at: "2026-12-12T16:21:45Z"
+stale_after: "2027-06-12T16:21:45Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -39,6 +39,20 @@ npm --prefix site run validate:deploy
 npm --prefix site run build
 npm --prefix site run hooks:install   # Activates git core.hooksPath=.githooks
 ```
+
+The portal uses the Helms design system from `@ryanhelms/tokens` and `@ryanhelms/ui`, with `@ryanhelms/docs` serving the documentation browser at `/docs`. The build includes local WOFF2 files and license notices for Space Grotesk, Geist, and Geist Mono. `site/src/DesignSystem.spec.ts` checks the stylesheet order, keyboard focus, reduced motion, and font assets.
+
+Modsmith keeps its standard landing page by default. Passing a `GuideExtension` to `App` adds local pages and combines their search results with the documentation. The guide and docs share navigation and the selected theme.
+
+### Preview shared dependency updates
+
+From the repository root, use a GitHub Packages token with `read:packages` access to check for updates without changing files in the checkout.
+
+```bash
+NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site run sync:deps -- --dry-run
+```
+
+The updater reads `orgDeps.dirs` from `site/deploy.config.json` and checks eligible `@ryanhelms/*` dependencies in both `package.json` and `site/package.json`. It resolves every package before writing either manifest. If a lookup fails or returns an invalid version, the command exits with an error and leaves both manifests unchanged.
 
 ## Test Isolation Convention (`*.spec.ts` vs. `*.test.ts`)
 
@@ -94,7 +108,7 @@ When a new Claude Code build ships or community mods change:
 - **GitHub Actions (`.github/workflows/`)**:
   - `ci.yml` — Verifies no `dist/`, `bin/`, `node_modules/`, `snapshots/`, or `.tgz` is tracked, runs `npm ci && npm run build && npm test`, strict-validates `vendor.json` `output[]`, and runs `claude plugin test .`.
   - `deploy-site.yml` — Validates `site/deploy.config.json`, OKF `docs/`, and rulebook sync, builds `site/`, and deploys version-tagged static assets to Cloudflare (`modsmith.helms.ai`).
-  - `sync-ryanhelms-deps.yml` — Opens PRs when newer `@ryanhelms/*` packages publish.
+  - `sync-ryanhelms-deps.yml` checks both the repository root and `site/` on package notifications, daily and on manual runs. The workflow generator preserves `orgDeps.dirs` and `orgDeps.commitMode` from `site/deploy.config.json`. For each affected directory, the workflow refreshes the lockfile and runs available type checks, tests and builds. In `direct` mode it pushes updates to `main` only after verification succeeds and GitHub issues an App token. Otherwise it opens or updates a pull request for review.
   - `vendor.yml` — Vendors built `vendor.json` `output[]` paths into `ryanhelms/marketplace` when `.claude-plugin/plugin.json` version changes.
 
 ## Related Documentation
