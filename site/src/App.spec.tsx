@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
+import type { GuideExtension } from './templates/GuideSite';
 import { resolveVersionMeta } from '../scripts/resolve-version.mjs';
 
 const TEST_META = {
@@ -30,6 +31,25 @@ describe('Plugin site template', () => {
     const docsLinks = screen.getAllByRole('link', { name: 'Documentation' });
     expect(docsLinks.length).toBeGreaterThanOrEqual(1);
     fireEvent.click(docsLinks[0]!);
+    expect(window.location.pathname).toBe('/docs');
+    expect(screen.getByRole('heading', { level: 1, name: /documentation/i })).toBeInTheDocument();
+  });
+
+  it('navigates between an opt-in local guide and the existing docs browser', () => {
+    const extension: GuideExtension = {
+      navigation: [{ label: 'Mod authoring', href: '/authoring' }],
+      entries: [],
+      renderPage: (path) => <h1>Guide for {path}</h1>,
+    };
+    window.history.replaceState(null, '', '/docs');
+    render(<App extension={extension} />);
+    const nav = within(screen.getByRole('navigation', { name: 'Primary' }));
+
+    fireEvent.click(nav.getByRole('link', { name: 'Mod authoring' }));
+    expect(screen.getByRole('heading', { name: 'Guide for /authoring' })).toBeInTheDocument();
+    expect(nav.getByRole('link', { name: 'Mod authoring' })).toHaveAttribute('aria-current', 'page');
+
+    fireEvent.click(nav.getByRole('link', { name: 'Documentation' }));
     expect(window.location.pathname).toBe('/docs');
     expect(screen.getByRole('heading', { level: 1, name: /documentation/i })).toBeInTheDocument();
   });
