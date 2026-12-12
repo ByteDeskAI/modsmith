@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 
+- [Version 0.2.3](development/testing-and-evals.md) — Updated the plugin and website repository links to Helms-AI/modsmith after the transfer.
 - Updated the [website configuration](development/testing-and-evals.md) to point to `Helms-AI/modsmith` after the GitHub transfer.
 - Updated [Testing, Evals & Maintenance](development/testing-and-evals.md) to cover the shared Helms design, locally hosted fonts and licenses, and optional guide navigation and search.
 - Documented the dependency sync dry run, how failed lookups leave both manifests unchanged, and when the workflow opens a pull request instead of pushing a verified update with a GitHub App token.
