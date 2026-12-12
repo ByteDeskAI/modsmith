@@ -1,21 +1,129 @@
 {
   "claude plugin marketplace add ryanhelms/marketplace\nclaude plugin install modsmith@ryanhelms": "Add ryanhelms/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
-  "NODE_AUTH_TOKEN=$(gh auth token) npm ci\nnpm run build          # Builds dist/{apps/mods.html,server.mjs,kb-index.json}\nnpm test               # typecheck + okf-check + check-deps + node --test + view vitest\nnpm run test:mod       # claude plugin validate --strict . && claude plugin test .\nnpm run build:worker   # node build.mjs --worker && wrangler deploy --dry-run\nnpm run dev:worker     # Local remote MCP Worker at http://127.0.0.1:8787/mcp\nnpm run check:rules    # Verify .rules/ projections are in sync": "Install the locked dependencies using my GitHub CLI credential privately.\nBuild the app, MCP server and knowledge index.\nRun the full test suite.\nValidate and test the Claude Code mod.\nBuild the Worker and check its deployment plan without publishing.\nStart the local MCP Worker.\nCheck rule synchronization.",
-  "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci\nnpm --prefix site run typecheck\nnpm --prefix site test\nnpm --prefix site run check:rules\nnpm --prefix site run validate:deploy\nnpm --prefix site run build\nnpm --prefix site run hooks:install   # Activates git core.hooksPath=.githooks": "Install the site's locked dependencies with my GitHub CLI credential privately.\nCheck site types.\nRun site tests.\nVerify generated rules.\nValidate deployment settings.\nBuild the site.\nInstall the repository's Git hooks.",
+  "NODE_AUTH_TOKEN=$(gh auth token) npm ci\nnpm run build          # Builds dist/{apps/mods.html,server.mjs,kb-index.json}\nnpm test               # typecheck + okf-check + check-deps + node --test + view vitest\nnpm run test:mod       # claude plugin validate --strict . && claude plugin test .\nnpm run build:worker   # node build.mjs --worker && wrangler deploy --dry-run\nnpm run dev:worker     # Local remote MCP Worker at http://127.0.0.1:8787/mcp\nnpm run check:rules    # Verify .rules/ projections are in sync": {
+    "harnessPrompt": "Install the locked dependencies using my GitHub CLI credential privately.\nBuild the app, MCP server and knowledge index.\nRun the full test suite.\nValidate and test the Claude Code mod.\nBuild the Worker and check its deployment plan without publishing.\nStart the local MCP Worker.\nCheck rule synchronization.",
+    "steps": [
+      {
+        "harnessPrompt": "Install the locked dependencies using my GitHub CLI credential privately.",
+        "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci"
+      },
+      {
+        "harnessPrompt": "Build the app, MCP server and knowledge index.",
+        "command": "npm run build          # Builds dist/{apps/mods.html,server.mjs,kb-index.json}"
+      },
+      {
+        "harnessPrompt": "Run the full test suite.",
+        "command": "npm test               # typecheck + okf-check + check-deps + node --test + view vitest"
+      },
+      {
+        "harnessPrompt": "Validate and test the Claude Code mod.",
+        "command": "npm run test:mod       # claude plugin validate --strict . && claude plugin test ."
+      },
+      {
+        "harnessPrompt": "Build the Worker and check its deployment plan without publishing.",
+        "command": "npm run build:worker   # node build.mjs --worker && wrangler deploy --dry-run"
+      },
+      {
+        "harnessPrompt": "Start the local MCP Worker.",
+        "command": "npm run dev:worker     # Local remote MCP Worker at http://127.0.0.1:8787/mcp"
+      },
+      {
+        "harnessPrompt": "Check rule synchronization.",
+        "command": "npm run check:rules    # Verify .rules/ projections are in sync"
+      }
+    ]
+  },
+  "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci\nnpm --prefix site run typecheck\nnpm --prefix site test\nnpm --prefix site run check:rules\nnpm --prefix site run validate:deploy\nnpm --prefix site run build\nnpm --prefix site run hooks:install   # Activates git core.hooksPath=.githooks": {
+    "harnessPrompt": "Install the site's locked dependencies with my GitHub CLI credential privately.\nCheck site types.\nRun site tests.\nVerify generated rules.\nValidate deployment settings.\nBuild the site.\nInstall the repository's Git hooks.",
+    "steps": [
+      {
+        "harnessPrompt": "Install the site's locked dependencies with my GitHub CLI credential privately.",
+        "command": "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci"
+      },
+      {
+        "harnessPrompt": "Check site types.",
+        "command": "npm --prefix site run typecheck"
+      },
+      {
+        "harnessPrompt": "Run site tests.",
+        "command": "npm --prefix site test"
+      },
+      {
+        "harnessPrompt": "Verify generated rules.",
+        "command": "npm --prefix site run check:rules"
+      },
+      {
+        "harnessPrompt": "Validate deployment settings.",
+        "command": "npm --prefix site run validate:deploy"
+      },
+      {
+        "harnessPrompt": "Build the site.",
+        "command": "npm --prefix site run build"
+      },
+      {
+        "harnessPrompt": "Install the repository's Git hooks.",
+        "command": "npm --prefix site run hooks:install   # Activates git core.hooksPath=.githooks"
+      }
+    ]
+  },
   "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site run sync:deps -- --dry-run": "Preview changes to the site's dependencies using my existing GitHub CLI credential without exposing it or modifying files.",
   "claude plugin eval . --trust-plugin --no-publish -j 3 --judge-model sonnet \\\n  --allow-real-servers \\\n  --allow-tools \"mcp__plugin_modsmith_modsmith__*\"": "Evaluate my local Modsmith plugin without publishing it. Use three workers, Sonnet as judge and access only to the real Modsmith server's tools after I confirm the plugin is trusted.",
   "node scripts/api-manifest.ts snapshots/<build>/plugin-authoring/types/claude-code.d.ts <build>": "Generate the Modsmith API manifest from the Claude Code type declarations in my selected build snapshot.",
   "node scripts/crawl.ts": "Refresh the Modsmith community catalog with the project's crawler.",
   "npm run capabilities": "Rebuild Modsmith's community capability matrix.",
-  "NODE_AUTH_TOKEN=$(gh auth token) npm ci\nnpm run build\nclaude --plugin-dir .": "Install the locked dependencies using my GitHub CLI credential privately.\nBuild the plugin.\nStart Claude Code with this checkout loaded.",
-  "claude --plugin-dir ~/code/my-mod\nclaude --plugin-dir ~/code/my-mod --plugin-dir ~/code/other-mod": "Load my-mod from ~/code in Claude Code.\nFor a combined test, start Claude Code with both my-mod and other-mod from ~/code.",
+  "NODE_AUTH_TOKEN=$(gh auth token) npm ci\nnpm run build\nclaude --plugin-dir .": {
+    "harnessPrompt": "Install the locked dependencies using my GitHub CLI credential privately.\nBuild the plugin.\nStart Claude Code with this checkout loaded.",
+    "steps": [
+      {
+        "harnessPrompt": "Install the locked dependencies using my GitHub CLI credential privately.",
+        "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci"
+      },
+      {
+        "harnessPrompt": "Build the plugin.",
+        "command": "npm run build"
+      },
+      {
+        "harnessPrompt": "Start Claude Code with this checkout loaded.",
+        "command": "claude --plugin-dir ."
+      }
+    ]
+  },
+  "claude --plugin-dir ~/code/my-mod\nclaude --plugin-dir ~/code/my-mod --plugin-dir ~/code/other-mod": {
+    "harnessPrompt": "Load my-mod from ~/code in Claude Code.\nFor a combined test, start Claude Code with both my-mod and other-mod from ~/code.",
+    "steps": [
+      {
+        "harnessPrompt": "Load my-mod from ~/code in Claude Code.",
+        "command": "claude --plugin-dir ~/code/my-mod"
+      },
+      {
+        "harnessPrompt": "For a combined test, start Claude Code with both my-mod and other-mod from ~/code.",
+        "command": "claude --plugin-dir ~/code/my-mod --plugin-dir ~/code/other-mod"
+      }
+    ]
+  },
   "/plugin install focus-band --marketplace jane/focus-band": "Install focus-band in Claude Code from the jane/focus-band marketplace.",
   "claude plugin install focus-band --marketplace jane/focus-band": "Install focus-band in Claude Code from the jane/focus-band marketplace.",
   "claude --debug --plugin-dir ./my-mod": "Start Claude Code in debug mode with the my-mod directory loaded as a plugin.",
   "claude plugin eval --help": "Show the options available for evaluating a Claude Code plugin.",
   "claude plugin test ./my-mod": "Run the Claude Code plugin tests for ./my-mod.",
   "tsc -p ~/.claude/dev-mods/<session-id>/my-mod": "Check the TypeScript project in my-mod under the selected Claude development session.",
-  "claude plugin validate ~/.claude/dev-mods/<session-id>/my-mod\nclaude plugin validate ./my-mod --json\nclaude plugin validate ./my-mod --strict": "Validate my-mod in the chosen Claude development session.\nValidate the local ./my-mod checkout and show JSON.\nRepeat local validation in strict mode.",
+  "claude plugin validate ~/.claude/dev-mods/<session-id>/my-mod\nclaude plugin validate ./my-mod --json\nclaude plugin validate ./my-mod --strict": {
+    "harnessPrompt": "Validate my-mod in the chosen Claude development session.\nValidate the local ./my-mod checkout and show JSON.\nRepeat local validation in strict mode.",
+    "steps": [
+      {
+        "harnessPrompt": "Validate my-mod in the chosen Claude development session.",
+        "command": "claude plugin validate ~/.claude/dev-mods/<session-id>/my-mod"
+      },
+      {
+        "harnessPrompt": "Validate the local ./my-mod checkout and show JSON.",
+        "command": "claude plugin validate ./my-mod --json"
+      },
+      {
+        "harnessPrompt": "Validate the local ./my-mod checkout in strict mode.",
+        "command": "claude plugin validate ./my-mod --strict"
+      }
+    ]
+  },
   ".rules/sync.mjs --check": "Check generated Rulebook files for drift without changing them.",
   "/board": "Show the remaining cache time for each local session in Cache Keeper.",
   "/branch": "Branch this conversation so I can try another approach.",

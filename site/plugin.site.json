@@ -73,12 +73,36 @@
     {
       "title": "Build and run offline plugin tests locally",
       "harnessPrompt": "Install the locked dependencies with my existing GitHub CLI credential without printing it.\nBuild Modsmith.\nRun the tests.",
-      "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci && npm run build && npm test"
+      "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci && npm run build && npm test",
+      "steps": [
+        {
+          "harnessPrompt": "Install the locked dependencies with my existing GitHub CLI credential without printing it.",
+          "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci"
+        },
+        {
+          "harnessPrompt": "Build Modsmith.",
+          "command": "npm run build"
+        },
+        {
+          "harnessPrompt": "Run the tests.",
+          "command": "npm test"
+        }
+      ]
     },
     {
       "title": "Preview the modsmith docs portal locally",
       "harnessPrompt": "Install the website's locked dependencies using my GitHub CLI credential privately.\nStart the local docs preview.",
-      "command": "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci && npm --prefix site run dev"
+      "command": "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci && npm --prefix site run dev",
+      "steps": [
+        {
+          "harnessPrompt": "Install the website's locked dependencies using my GitHub CLI credential privately.",
+          "command": "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci"
+        },
+        {
+          "harnessPrompt": "Start the local docs preview.",
+          "command": "npm --prefix site run dev"
+        }
+      ]
     }
   ],
   "releases": [
