@@ -13,18 +13,21 @@
     {
       "id": "claude",
       "label": "Claude Code",
+      "harnessPrompt": "Add ryanhelms/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
       "command": "claude plugin marketplace add ryanhelms/marketplace && claude plugin install modsmith@ryanhelms",
       "note": "Includes 10 topic skills, 2 agents, 17 MCP tools, 9 MCP App view URIs, and the Mod Studio pane (/mods)."
     },
     {
       "id": "codex",
       "label": "OpenAI Codex",
+      "harnessPrompt": "Add the ryanhelms marketplace on GitHub to Codex.",
       "command": "codex plugin marketplace add https://github.com/ryanhelms/marketplace",
       "note": "MCP server returns full structured text answers in hosts without MCP App views."
     },
     {
       "id": "antigravity",
       "label": "Google Antigravity",
+      "harnessPrompt": "Copy Modsmith from this marketplace checkout to ~/.gemini/config/plugins/modsmith for Antigravity.",
       "command": "cp -R plugins/modsmith ~/.gemini/config/plugins/modsmith",
       "note": "Renders interactive MCP App views via ui://mods/<view>/v1 (gallery, new, detail, compare, matrix, technique, signin, api, drift)."
     }
@@ -64,14 +67,17 @@
   "quickstart": [
     {
       "title": "Install from ryanhelms/marketplace",
+      "harnessPrompt": "Add ryanhelms/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
       "command": "claude plugin marketplace add ryanhelms/marketplace && claude plugin install modsmith@ryanhelms"
     },
     {
       "title": "Build and run offline plugin tests locally",
+      "harnessPrompt": "Install the locked dependencies with my existing GitHub CLI credential without printing it.\nBuild Modsmith.\nRun the tests.",
       "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci && npm run build && npm test"
     },
     {
       "title": "Preview the modsmith docs portal locally",
+      "harnessPrompt": "Install the website's locked dependencies using my GitHub CLI credential privately.\nStart the local docs preview.",
       "command": "NODE_AUTH_TOKEN=$(gh auth token) npm --prefix site ci && npm --prefix site run dev"
     }
   ],
