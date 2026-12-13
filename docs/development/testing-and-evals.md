@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-13T05:56:33Z"
-stale_after: "2027-06-13T05:56:33Z"
+  at: "2026-12-13T14:00:00Z"
+stale_after: "2027-06-13T14:00:00Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -104,6 +104,10 @@ When a new Claude Code build ships or community mods change:
    ```
 
 ## Pre-Commit Docs-Sync & CI Workflows
+
+The hook first runs `node scripts/check-lifecycle.mts` to check staged version and Forge metadata changes. Run it after staging files to reproduce this step locally. The existing documentation checks follow.
+
+The **Plugin Forge check** workflow runs on pull requests, on Mondays at 08:17 UTC and on manual dispatch. It compares the checkout with the baseline in `.forge/`. Review reported differences against the intended changes before updating the baseline. The workflow has read-only access.
 
 - **Tracked pre-commit hook (`.githooks/pre-commit`)**: Runs `site/scripts/check-docs-precommit.mjs` to check rulebook drift (`.rules/sync.mjs --check`), OKF 0.2 docs and loose-doc hygiene (`validate-deploy-config.mjs`), `.claude-plugin/plugin.json` <-> `site/plugin.site.json` version parity, and staged code-to-docs parity (pass `DOCS_SYNC_OK=1` only for pure internal refactors with zero doc impact; never bypass with `--no-verify`).
 - Both `.rules/config.json` and `site/deploy.config.json` select the public `plugin-full` pack from [ryanhelms/rulebook-global-hub](https://github.com/ryanhelms/rulebook-global-hub). Review the commit and file hashes in `.rules/hub-lock.json` when refreshing the pack. Rulebook 0.8.0 imports `AGENTS.md` through `.claude/rules/rulebook-agent-instructions.md` so project instructions stay out of the plugin root.

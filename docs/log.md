@@ -2,6 +2,7 @@
 
 ## 2026-12-13
 
+- Added [Plugin Forge checks](development/testing-and-evals.md) for staged metadata and repository drift.
 - Switched the [project and site](development/testing-and-evals.md) to the public `plugin-full` pack from `ryanhelms/rulebook-global-hub` and regenerated the lockfile and harness instructions.
 
 ## 2026-12-12

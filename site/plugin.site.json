@@ -71,10 +71,14 @@
       "command": "claude plugin marketplace add ryanhelms/marketplace && claude plugin install modsmith@ryanhelms"
     },
     {
-      "title": "Build and run offline plugin tests locally",
-      "harnessPrompt": "Install the locked dependencies with my existing GitHub CLI credential without printing it.\nBuild Modsmith.\nRun the tests.",
-      "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci && npm run build && npm test",
+      "title": "Check staged metadata and run offline plugin tests",
+      "harnessPrompt": "Check staged metadata with Plugin Forge.\nInstall the locked dependencies with my existing GitHub CLI credential without printing it.\nBuild Modsmith.\nRun the tests.",
+      "command": "node scripts/check-lifecycle.mts && NODE_AUTH_TOKEN=$(gh auth token) npm ci && npm run build && npm test",
       "steps": [
+        {
+          "harnessPrompt": "Check staged metadata with Plugin Forge.",
+          "command": "node scripts/check-lifecycle.mts"
+        },
         {
           "harnessPrompt": "Install the locked dependencies with my existing GitHub CLI credential without printing it.",
           "command": "NODE_AUTH_TOKEN=$(gh auth token) npm ci"

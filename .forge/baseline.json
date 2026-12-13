@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "owner": "shared",
+      "sha256": "dbb1bebd978ec079c467c7dbda9b237ed65875431853cf431394d1b0bc8b4b8b"
+    },
+    {
+      "path": "capabilities.json",
+      "owner": "shared",
+      "sha256": "0f154bcbc07c42c262fde279ea47f274986d01bb3bc14d51500383a903fcbd1e"
+    },
+    {
+      "path": "package.json",
+      "owner": "shared",
+      "sha256": "a0e779b6c72fc1d213b65ac5a4aadc3a2e5f13774e14af498b7d182dc94bc722"
+    },
+    {
+      "path": "site/package.json",
+      "owner": "shared",
+      "sha256": "40b80cc4b8aa02c6c3cad0f726a8685157a399aca5269723e8607c16bce63c9e"
+    },
+    {
+      "path": "package-lock.json",
+      "owner": "shared",
+      "sha256": "64fd3dc90c7bce007615f7d16826174c48b10337d633d31b1ca36e0c914ff776"
+    },
+    {
+      "path": "site/package-lock.json",
+      "owner": "shared",
+      "sha256": "cc8bc4f00caf0d258945c7f440584d50eb20fbe6682e9e388882d96d70251b6d"
+    },
+    {
+      "path": "vendor.json",
+      "owner": "shared",
+      "sha256": "92208fc33af78382fc17920edb7a06f178fe68dad56e66ea12551d6718c46607"
+    },
+    {
+      "path": "scripts/check-lifecycle.mts",
+      "owner": "shared",
+      "sha256": "90b67132692798b1a18e885f36c78a27dfbd3dbfb07818d83312705477e7f098"
+    },
+    {
+      "path": ".githooks/pre-commit",
+      "owner": "shared",
+      "sha256": "38970c2527228896256025b8c277149998567c396360b7caa6e6efcd5322e521"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "owner": "shared",
+      "sha256": "3ba079d9abfc1d15fd4533d7b78b5b0b0f22e289a314f6f4b1e9623fc4736a2b"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "owner": "shared",
+      "sha256": "83cb4e6a9de5110919d15ae70ee72ca974be3c84194177ae5f131aaa70374488"
+    },
+    {
+      "path": ".github/workflows/deploy-site.yml",
+      "owner": "shared",
+      "sha256": "bf0f4cc261d80b01bb1d0b1912148f1004f8e1d85e3d08c0ab8f9fa1743928de"
+    },
+    {
+      "path": ".github/workflows/vendor.yml",
+      "owner": "shared",
+      "sha256": "edd3de29268787a1a02d0a75bcfefef07da8a092db8a3bb77a980816667eb4ac"
+    },
+    {
+      "path": ".github/workflows/forge-check.yml",
+      "owner": "shared",
+      "sha256": "71555d4afd1fd18d6968d75b81999d6ceb7d5761928d2aef98c578e5bef0714b"
+    },
+    {
+      "path": ".github/workflows/sync-ryanhelms-deps.yml",
+      "owner": "shared",
+      "sha256": "e03a60644b20bd6eadf00d1ab032edfed025fb3d939044722194a3c082d0169b"
+    },
+    {
+      "path": "site/deploy.config.json",
+      "owner": "shared",
+      "sha256": "249b8f1162a5436305388fcebd900d93cd50a5394931e198150f743b5edf617e"
+    },
+    {
+      "path": "site/plugin.site.json",
+      "owner": "shared",
+      "sha256": "a1896c80e8ae676c77d26780f184327a30b86b4291732edaaaa3b7ba31dddc6f"
+    },
+    {
+      "path": "docs/index.md",
+      "owner": "plugin",
+      "sha256": "dc3aa70fd8bdd8e11ef8f1e9a02a84a2b23e5b09ec8bb0bb7c05c406e2cf7157"
+    },
+    {
+      "path": ".rules/config.json",
+      "owner": "rulebook",
+      "sha256": "04f476d66dbe230faab159afee57b22675e53bcaeb9aa60a5f26b519bcbbc554"
+    },
+    {
+      "path": ".rules/sync.mjs",
+      "owner": "rulebook",
+      "sha256": "03bf19e5a793b1d28fb17610947f4b73e04667af37bd59815ef64b504b95c5be"
+    },
+    {
+      "path": "site/scripts/check-docs-precommit.mjs",
+      "owner": "template",
+      "sha256": "e7c162269dff3c20b6953cb6320d5b6ffb12292ca9fd39109ae4178eac73903f"
+    },
+    {
+      "path": "site/scripts/validate-deploy-config.mjs",
+      "owner": "template",
+      "sha256": "099605df842815c7a8cc9699928f4becbaaf0ced7de4ace5c663ddc8de7c53e7"
+    },
+    {
+      "path": "site/scripts/configure-deploy.mjs",
+      "owner": "template",
+      "sha256": "1f3a33186fe55e908570d85cc00b63e4042cbbe9c001d40b4a6906cbeb1c14ee"
+    },
+    {
+      "path": "site/scripts/sync-ryanhelms-deps.mjs",
+      "owner": "template",
+      "sha256": "dc1a3ae44fb55feae2b92e0a34dc089927205e0968cefe49621c1c0ac621df63"
+    }
+  ]
+}
