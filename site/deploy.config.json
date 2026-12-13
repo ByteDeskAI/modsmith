@@ -2,7 +2,7 @@
   "configured": true,
   "pluginName": "modsmith",
   "repository": "https://github.com/Helms-AI/modsmith",
-  "marketplace": "ryanhelms/marketplace",
+  "marketplace": "Helms-AI/marketplace",
   "marketplaceAlias": "ryanhelms",
   "sitePath": "site",
   "pluginPath": ".",

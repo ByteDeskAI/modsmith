@@ -119,7 +119,7 @@ Repos and files load without a token. `find_capability` needs one, because GitHu
 ## Install
 
 ```bash
-claude plugin marketplace add ryanhelms/marketplace
+claude plugin marketplace add Helms-AI/marketplace
 ```
 
 ```bash
@@ -163,7 +163,7 @@ npm run capabilities
 ```
  `src/api/manifest.json` lists the names in the mod types of the build the knowledge was written against; regenerate it from a local snapshot with `node scripts/api-manifest.ts <claude-code.d.ts> <build>`.
 
-On every push to `main`, CI builds and tests the plugin. When the version in `.claude-plugin/plugin.json` changes, the vendor workflow opens a pull request in [ryanhelms/marketplace](https://github.com/ryanhelms/marketplace) with the built plugin.
+On every push to `main`, CI builds and tests the plugin. When the version in `.claude-plugin/plugin.json` changes, the vendor workflow opens a pull request in [Helms-AI/marketplace](https://github.com/Helms-AI/marketplace) with the built plugin.
 
 ## Remote server
 

@@ -75,7 +75,7 @@ export const HOME_TEXT = [
   "",
   "It reads claudemod.com (never its /api/, /auth/ or /admin) and public GitHub repositories without a token.",
   "Each address may make 120 tool calls a minute.",
-  "Tools that need your machine or a GitHub token are in the modsmith plugin for Claude Code: https://github.com/ryanhelms/modsmith",
+  "Tools that need your machine or a GitHub token are in the modsmith plugin for Claude Code: https://github.com/Helms-AI/modsmith",
   "",
 ].join("\n");
 

@@ -2,6 +2,8 @@
 
 ## 2026-12-13
 
+- Updated GitHub links and setup examples for the repositories now owned by Helms-AI. The installed marketplace alias remains `ryanhelms`.
+
 - Added [Plugin Forge checks](development/testing-and-evals.md) for staged metadata and repository drift.
 - Switched the [project and site](development/testing-and-evals.md) to the public `plugin-full` pack from `ryanhelms/rulebook-global-hub` and regenerated the lockfile and harness instructions.
 

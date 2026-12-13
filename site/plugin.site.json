@@ -4,7 +4,7 @@
   "version": "0.2.4",
   "headline": "Build and validate Claude Code mods with live API drift checks",
   "summary": "Source-rated OKF mod knowledge bundle (199 concepts), 17-tool MCP server with live Claude Code build inspection and 9 interactive MCP App view URIs, Mod Studio /mods pane, 10 skills, 2 agents, and a read-only Cloudflare Worker for claude.ai.",
-  "marketplace": "ryanhelms/marketplace",
+  "marketplace": "Helms-AI/marketplace",
   "marketplaceAlias": "ryanhelms",
   "repository": "https://github.com/Helms-AI/modsmith",
   "license": "MIT",
@@ -13,15 +13,15 @@
     {
       "id": "claude",
       "label": "Claude Code",
-      "harnessPrompt": "Add ryanhelms/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
-      "command": "claude plugin marketplace add ryanhelms/marketplace && claude plugin install modsmith@ryanhelms",
+      "harnessPrompt": "Add Helms-AI/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
+      "command": "claude plugin marketplace add Helms-AI/marketplace && claude plugin install modsmith@ryanhelms",
       "note": "Includes 10 topic skills, 2 agents, 17 MCP tools, 9 MCP App view URIs, and the Mod Studio pane (/mods)."
     },
     {
       "id": "codex",
       "label": "OpenAI Codex",
-      "harnessPrompt": "Add the ryanhelms marketplace on GitHub to Codex.",
-      "command": "codex plugin marketplace add https://github.com/ryanhelms/marketplace",
+      "harnessPrompt": "Add the Helms-AI/marketplace repository on GitHub to Codex.",
+      "command": "codex plugin marketplace add https://github.com/Helms-AI/marketplace",
       "note": "MCP server returns full structured text answers in hosts without MCP App views."
     },
     {
@@ -66,9 +66,9 @@
   ],
   "quickstart": [
     {
-      "title": "Install from ryanhelms/marketplace",
-      "harnessPrompt": "Add ryanhelms/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
-      "command": "claude plugin marketplace add ryanhelms/marketplace && claude plugin install modsmith@ryanhelms"
+      "title": "Install from Helms-AI/marketplace",
+      "harnessPrompt": "Add Helms-AI/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
+      "command": "claude plugin marketplace add Helms-AI/marketplace && claude plugin install modsmith@ryanhelms"
     },
     {
       "title": "Check staged metadata and run offline plugin tests",

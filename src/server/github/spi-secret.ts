@@ -336,7 +336,7 @@ export async function lookupGitHubTokenViaSpi(options: SecretProviderLookupOptio
     },
     context: {
       workspace: workspaceRoot,
-      caller: "ryanhelms/modsmith",
+      caller: "Helms-AI/modsmith",
       deadlineMs: timeoutMs,
     },
   };

@@ -6,8 +6,8 @@ status: stable
 tags: [overview, modsmith, claude-code, mods, okf, source-tiers]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-12T20:25:00Z"
-stale_after: "2027-06-12T20:25:00Z"
+  at: "2026-12-13T22:08:00Z"
+stale_after: "2027-06-13T22:08:00Z"
 ---
 
 # Modsmith Overview
@@ -48,7 +48,7 @@ Any fact rated `T4`, `T5`, `fragile`, or `undocumented` is flagged by `kb_search
 ### Claude Code Marketplace
 
 ```bash
-claude plugin marketplace add ryanhelms/marketplace
+claude plugin marketplace add Helms-AI/marketplace
 claude plugin install modsmith@ryanhelms
 ```
 

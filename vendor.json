@@ -1,5 +1,5 @@
 {
-  "$comment": "Read by ryanhelms/marketplace's vendor workflow: build and test here, then copy output paths to the marketplace's plugins/modsmith/. Missing paths are skipped.",
+  "$comment": "Read by Helms-AI/marketplace's vendor workflow: build and test here, then copy output paths to the marketplace's plugins/modsmith/. Missing paths are skipped.",
   "enabled": true,
   "build": "npm run build",
   "test": "npm test",

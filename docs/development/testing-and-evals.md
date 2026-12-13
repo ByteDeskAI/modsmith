@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-13T14:00:00Z"
-stale_after: "2027-06-13T14:00:00Z"
+  at: "2026-12-13T22:08:00Z"
+stale_after: "2027-06-13T22:08:00Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -116,7 +116,7 @@ The **Plugin Forge check** workflow runs on pull requests, on Mondays at 08:17 U
   - `deploy-site.yml` — Validates `site/deploy.config.json`, OKF `docs/`, and rulebook sync, builds `site/`, and deploys version-tagged static assets to Cloudflare (`modsmith.helms.ai`).
   - Helms AI Site Sync uses the `HELMS_SITE_APP_PRIVATE_KEY` Actions secret to request a token for this repository only. When adding a site, grant the repository access to both the app installation and the organization secret.
   - `sync-ryanhelms-deps.yml` checks both the repository root and `site/` on package notifications, daily and on manual runs. The workflow generator preserves `orgDeps.dirs` and `orgDeps.commitMode` from `site/deploy.config.json`. For each affected directory, the workflow refreshes the lockfile and runs available type checks, tests and builds. In `direct` mode it pushes updates to `main` only after verification succeeds and GitHub issues an App token. Otherwise it opens or updates a pull request for review.
-  - `vendor.yml` — Vendors built `vendor.json` `output[]` paths into `ryanhelms/marketplace` when `.claude-plugin/plugin.json` version changes.
+  - `vendor.yml` — Vendors built `vendor.json` `output[]` paths into `Helms-AI/marketplace` when `.claude-plugin/plugin.json` version changes.
 
 ## Related Documentation
 

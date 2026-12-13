@@ -12,7 +12,7 @@
 
 export type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
-export const USER_AGENT = "Mozilla/5.0 (compatible; modsmith/0.1; +https://github.com/ryanhelms/modsmith)";
+export const USER_AGENT = "Mozilla/5.0 (compatible; modsmith/0.1; +https://github.com/Helms-AI/modsmith)";
 
 export const ALLOWED_HOSTS = ["www.claudemod.com", "api.github.com", "raw.githubusercontent.com", "github.com"] as const;
 
