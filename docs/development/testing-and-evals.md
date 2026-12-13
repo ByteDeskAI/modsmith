@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-12T21:03:03Z"
-stale_after: "2027-06-12T21:03:03Z"
+  at: "2026-12-13T05:56:33Z"
+stale_after: "2027-06-13T05:56:33Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -106,7 +106,7 @@ When a new Claude Code build ships or community mods change:
 ## Pre-Commit Docs-Sync & CI Workflows
 
 - **Tracked pre-commit hook (`.githooks/pre-commit`)**: Runs `site/scripts/check-docs-precommit.mjs` to check rulebook drift (`.rules/sync.mjs --check`), OKF 0.2 docs and loose-doc hygiene (`validate-deploy-config.mjs`), `.claude-plugin/plugin.json` <-> `site/plugin.site.json` version parity, and staged code-to-docs parity (pass `DOCS_SYNC_OK=1` only for pure internal refactors with zero doc impact; never bypass with `--no-verify`).
-- **Rulebook hub**: `.rules/` subscribes to `ryanhelms/plugin-site-rulebook-hub` (`plugin-full` pack) and projects rules to `AGENTS.md`, `CLAUDE.md`, `.claude/`, and `.agents/`.
+- Both `.rules/config.json` and `site/deploy.config.json` select the public `plugin-full` pack from [ryanhelms/rulebook-global-hub](https://github.com/ryanhelms/rulebook-global-hub). Review the commit and file hashes in `.rules/hub-lock.json` when refreshing the pack. Rulebook 0.8.0 imports `AGENTS.md` through `.claude/rules/rulebook-agent-instructions.md` so project instructions stay out of the plugin root.
 - **GitHub Actions (`.github/workflows/`)**:
   - `ci.yml` — Verifies no `dist/`, `bin/`, `node_modules/`, `snapshots/`, or `.tgz` is tracked, runs `npm ci && npm run build && npm test`, strict-validates `vendor.json` `output[]`, and runs `claude plugin test .`.
   - `deploy-site.yml` — Validates `site/deploy.config.json`, OKF `docs/`, and rulebook sync, builds `site/`, and deploys version-tagged static assets to Cloudflare (`modsmith.helms.ai`).

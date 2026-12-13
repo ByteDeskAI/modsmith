@@ -124,7 +124,7 @@
     {
       "version": "0.2.1",
       "date": "2026-12-10",
-      "summary": "Skill/agent review hardening, canonical OKF 0.2 docs portal on modsmith.helms.ai, plugin-site-rulebook-hub migration, and pre-commit docs-sync checks."
+      "summary": "Skill/agent review hardening, canonical OKF 0.2 docs portal on modsmith.helms.ai, shared Rulebook migration, and pre-commit docs-sync checks."
     },
     {
       "version": "0.2.0",
