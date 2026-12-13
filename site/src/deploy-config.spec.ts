@@ -49,10 +49,10 @@ describe('Local deployment configuration and validation', () => {
       skipRulebook: true,
     });
     expect(res.ok).toBe(true);
-    expect(res.vault?.repository).toBe('Helms-AI/plugin-deploy-vault');
+    expect(res).not.toHaveProperty('vault');
   });
 
-  it('configures templated files to repo-specific values, writes vault + dependabot config, and passes strict validation', () => {
+  it('configures templated files to repo-specific values, writes native GitHub settings, and passes strict validation', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-template-cfg-'));
     try {
       for (const f of ['deploy.config.json', 'wrangler.jsonc', 'plugin.site.json', 'package.json', '.npmrc', 'index.html']) {
@@ -69,19 +69,19 @@ describe('Local deployment configuration and validation', () => {
       expect(res.config.configured).toBe(true);
       expect(res.config.cloudflare.workerName).toBe('my-cool-plugin-site');
       expect(res.config.cloudflare.customDomain).toBe('my-cool-plugin.helms.ai');
-      expect(res.config.vault.repository).toBe('Helms-AI/plugin-deploy-vault');
-      expect(res.config.requiredDependabotSecrets).toContain('PACKAGES_READ_TOKEN');
+      expect(res.config).not.toHaveProperty('vault');
+      expect(res.config.requiredSecrets).toEqual(['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID']);
 
       const dependabotRefs = parseDependabotSecretRefs(path.join(tmp, '.github', 'dependabot.yml'));
-      expect(dependabotRefs).toEqual(['PACKAGES_READ_TOKEN']);
+      expect(dependabotRefs).toEqual([]);
 
       const validated = validateDeployConfig({ siteDir: tmp, allowTemplate: false, skipRulebook: true });
       expect(validated.ok).toBe(true);
       expect(validated.needsUserAction).toBe(false);
 
-      const plan = setupGithubDeploy({ siteDir: tmp, dryRun: true, env: {} });
+      const plan = setupGithubDeploy({ siteDir: tmp, dryRun: true });
       expect(plan.ok).toBe(true);
-      expect(plan.mode).toBe('dispatch');
+      expect(plan.mode).toBe('github');
       expect(plan.repoSlug).toBe('ryanhelms/my-cool-plugin');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
