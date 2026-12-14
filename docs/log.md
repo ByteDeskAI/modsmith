@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-14
+
+- Added canonical `OperationSpec v1` (`operations.spec.json`) declaring all 17 `modsmith` MCP tools and a 5-layer conformance test gate ([Testing, Evals & Maintenance](development/testing-and-evals.md)) covering live stdio JSON-RPC TCK, golden schema/annotation parity, and `.mcp.json` launcher smoke testing.
+
 ## 2026-12-13
 
 - Updated GitHub links and setup examples for the repositories now owned by Helms-AI. The installed marketplace alias remains `ryanhelms`.

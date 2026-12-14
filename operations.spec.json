@@ -1,0 +1,1880 @@
+{
+  "specVersion": "1.0.0",
+  "service": {
+    "name": "modsmith",
+    "toolPrefix": "modsmith",
+    "version": "0.2.4",
+    "description": "Build Claude Code mods: rated knowledge of every mod API and community hack, live search of claudemod.com and GitHub, code reuse with attribution, and a Mod Studio pane."
+  },
+  "operations": [
+    {
+      "id": "kb.search",
+      "cli": {
+        "path": [
+          "kb",
+          "search"
+        ],
+        "summary": "Search mod knowledge"
+      },
+      "mcp": {
+        "name": "kb_search",
+        "title": "Search mod knowledge",
+        "description": "Searches modsmith's knowledge of the Claude Code mod platform: anatomy, events, every $ noun, ui.render components, themes, state, testing, sharing and version history. Each hit shows its source tier (T1 engine types … T5 social posts), stability and the build it was checked on. Read one with kb_read."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Words to look for, such as \"play a sound\" or \"$.ui.open\"."
+          },
+          "folder": {
+            "description": "Keep one folder: anatomy, events, api, ui, look, state, testing, sharing, versions, sources.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "limit": {
+            "description": "How many hits, 1 to 20. Default 8.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "kb.read",
+      "cli": {
+        "path": [
+          "kb",
+          "read"
+        ],
+        "summary": "Read a mod knowledge concept"
+      },
+      "mcp": {
+        "name": "kb_read",
+        "title": "Read a mod knowledge concept",
+        "description": "Reads one concept from the mod knowledge by id (from kb_search), with its source tier, stability, sources and the concepts that link to it. Long concepts come in pages: pass from_line to read on."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "A concept id, such as \"api/audio\" or \"ui/pane\"."
+          },
+          "from_line": {
+            "description": "The body line to start from, for a long concept.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "mods.find_similar",
+      "cli": {
+        "path": [
+          "mods",
+          "find-similar"
+        ],
+        "summary": "Find similar mods"
+      },
+      "mcp": {
+        "name": "find_similar",
+        "title": "Find similar mods",
+        "description": "Finds claudemod.com mods like a given one (by slug) or like a description of the mod you want to build, ranked by shared terms in names, summaries and categories. Builds its index from every mod listing on first use, then caches it for an hour."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "description": "A mod to find neighbours of.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "description": "Or: what the mod you want does.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "limit": {
+            "description": "How many, default 8.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "mods.find_capability",
+      "cli": {
+        "path": [
+          "mods",
+          "find-capability"
+        ],
+        "summary": "Find mods that use a capability"
+      },
+      "mcp": {
+        "name": "find_capability",
+        "title": "Find mods that use a capability",
+        "description": "Searches GitHub code for mods that use an API or pattern, such as \"$.audio.play\", \"component: 'Pane'\" or \"on('prompt.submit'\", inside hooks/ folders where mod modules live. Shows the repos and files, and marks the ones listed on claudemod.com. Needs a GitHub token (see github_status)."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120,
+            "description": "The code to look for, as it appears in a hooks module."
+          },
+          "limit": {
+            "description": "How many files, default 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "mods.source",
+      "cli": {
+        "path": [
+          "mods",
+          "source"
+        ],
+        "summary": "Read a mod's code"
+      },
+      "mcp": {
+        "name": "mod_source",
+        "title": "Read a mod's code",
+        "description": "Reads a mod's files from GitHub, pinned to a commit. Give a claudemod.com slug or a GitHub URL (a monorepo folder works). Without file, lists the folder's files; with file, returns that file. Copy a piece of it with attribution using extract_technique."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "mod": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "A claudemod.com slug (\"theme-examples\") or a GitHub URL or owner/repo."
+          },
+          "file": {
+            "description": "A path inside the mod folder, such as \"hooks/register.tsx\".",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "mod"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "dev.scaffold",
+      "cli": {
+        "path": [
+          "dev",
+          "scaffold"
+        ],
+        "summary": "Start a new mod"
+      },
+      "mcp": {
+        "name": "scaffold_mod",
+        "title": "Start a new mod",
+        "description": "Writes a new mod folder from a template that passes claude plugin validate --strict: plugin.json, README.md, hooks/hooks.json and the hooks module. Kinds: command (a slash command that answers with text); pane (a pane beside the chat, opened by a slash command); guard (a tool.call hook that refuses one kind of call and fails closed); status (a status line entry that counts this session's tool calls). Refuses a folder that already has files. Run validate_mod on it after each change."
+      },
+      "policy": {
+        "access": "write",
+        "idempotent": false
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "An absolute path for the new mod folder; it must not exist yet or be empty."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The mod name, such as \"focus-timer\": lowercase, hyphens, not starting with \"claude\"."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "command",
+              "pane",
+              "guard",
+              "status"
+            ],
+            "description": "Which template to start from."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "One line saying what the mod does."
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The author name for plugin.json."
+          }
+        },
+        "required": [
+          "directory",
+          "name",
+          "kind",
+          "description",
+          "author"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "dev.validate",
+      "cli": {
+        "path": [
+          "dev",
+          "validate"
+        ],
+        "summary": "Check a mod"
+      },
+      "mcp": {
+        "name": "validate_mod",
+        "title": "Check a mod",
+        "description": "Runs claude plugin validate --strict on a mod folder, and claude plugin test when the folder has *.test.ts or *.test.tsx files. Returns the result lines: problems, what the module hooks and calls, and the fix for each problem. Needs the claude CLI on PATH."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "The absolute path of the mod folder (the one holding .claude-plugin/)."
+          }
+        },
+        "required": [
+          "directory"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "github.status",
+      "cli": {
+        "path": [
+          "github",
+          "status"
+        ],
+        "summary": "GitHub sign-in status"
+      },
+      "mcp": {
+        "name": "github_status",
+        "title": "GitHub sign-in status",
+        "description": "Says whether modsmith has a GitHub token, where it came from (environment, Harness SPI secret-provider@0.1, gh, or its own saved sign-in) and which account it belongs to. Never shows the token."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "mods.search",
+      "cli": {
+        "path": [
+          "mods",
+          "search"
+        ],
+        "summary": "Search claudemod.com"
+      },
+      "mcp": {
+        "name": "search_mods",
+        "title": "Search claudemod.com",
+        "description": "Searches claudemod.com, the community directory of Claude Code mods, plugins, skills and MCP servers, live. Returns each entry's name, slug, stars, category, summary and access footprint. Get one in full with get_mod(slug)."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Words to search for. Leave out to browse a category.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "category": {
+            "description": "Kind of entry. Default \"mod\".",
+            "type": "string",
+            "enum": [
+              "mod",
+              "plugin",
+              "skill",
+              "mcp-server",
+              "hook",
+              "agent",
+              "command",
+              "config",
+              "harness",
+              "ide-plugin"
+            ]
+          },
+          "sub": {
+            "description": "A mod sub-category.",
+            "type": "string",
+            "enum": [
+              "automation",
+              "context-memory",
+              "dashboards",
+              "games",
+              "interface",
+              "security",
+              "while-you-wait"
+            ]
+          },
+          "surface": {
+            "description": "Keep entries that work on this surface.",
+            "type": "string",
+            "enum": [
+              "terminal",
+              "desktop"
+            ]
+          },
+          "page": {
+            "description": "Result page, 24 entries each.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "gallery"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "search",
+              "new"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "hasNext": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "stars": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "badges": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "published": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "slug",
+                "name",
+                "url",
+                "stars",
+                "category",
+                "badges",
+                "access",
+                "summary",
+                "author",
+                "published"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "source",
+          "title",
+          "query",
+          "category",
+          "page",
+          "hasNext",
+          "rows",
+          "notice"
+        ]
+      }
+    },
+    {
+      "id": "mods.get",
+      "cli": {
+        "path": [
+          "mods",
+          "get"
+        ],
+        "summary": "Get a mod from claudemod.com"
+      },
+      "mcp": {
+        "name": "get_mod",
+        "title": "Get a mod from claudemod.com",
+        "description": "Reads one claudemod.com entry: description, GitHub repository (a folder in it for a monorepo), author, license, stars, category, access footprint, the commit the site scanned, install commands and tags, and the $ methods and events its hooks use when modsmith's capability matrix has it. Read its code with mod_source."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "The entry slug, as search_mods shows it, such as \"theme-examples\"."
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "mod"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "access": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scannedCommit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scannedCommitUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "installCommands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "capabilities": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sha": {
+                    "type": "string"
+                  },
+                  "methods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "sha",
+                  "methods",
+                  "events"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "slug",
+          "name",
+          "description",
+          "url",
+          "repository",
+          "author",
+          "license",
+          "language",
+          "category",
+          "stars",
+          "access",
+          "scannedCommit",
+          "scannedCommitUrl",
+          "installCommands",
+          "tags",
+          "capabilities"
+        ]
+      }
+    },
+    {
+      "id": "mods.browse_new",
+      "cli": {
+        "path": [
+          "mods",
+          "browse-new"
+        ],
+        "summary": "Newest on claudemod.com"
+      },
+      "mcp": {
+        "name": "browse_new",
+        "title": "Newest on claudemod.com",
+        "description": "Lists the newest claudemod.com entries from its RSS feed (about 50), newest first, with category, author and stars."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "Keep one kind of entry.",
+            "type": "string",
+            "enum": [
+              "mod",
+              "plugin",
+              "skill",
+              "mcp-server",
+              "hook",
+              "agent",
+              "command",
+              "config",
+              "harness",
+              "ide-plugin"
+            ]
+          },
+          "limit": {
+            "description": "How many, default 15.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "gallery"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "search",
+              "new"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "hasNext": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "stars": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "badges": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "published": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "slug",
+                "name",
+                "url",
+                "stars",
+                "category",
+                "badges",
+                "access",
+                "summary",
+                "author",
+                "published"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "source",
+          "title",
+          "query",
+          "category",
+          "page",
+          "hasNext",
+          "rows",
+          "notice"
+        ]
+      }
+    },
+    {
+      "id": "mods.compare",
+      "cli": {
+        "path": [
+          "mods",
+          "compare"
+        ],
+        "summary": "Compare mods"
+      },
+      "mcp": {
+        "name": "compare_mods",
+        "title": "Compare mods",
+        "description": "Compares two to four claudemod.com entries side by side: stars, license, access footprint, category, language and repository. An entry the site does not have is marked as not found; the others still compare."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slugs": {
+            "minItems": 2,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "description": "Two to four claudemod.com slugs, such as [\"theme-examples\", \"red-code\"]."
+          }
+        },
+        "required": [
+          "slugs"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "compare"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "found": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "stars": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "license": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "access": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "repository": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "slug",
+                "found",
+                "error",
+                "name",
+                "url",
+                "stars",
+                "license",
+                "access",
+                "category",
+                "repository",
+                "language"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "rows"
+        ]
+      }
+    },
+    {
+      "id": "mods.capability_matrix",
+      "cli": {
+        "path": [
+          "mods",
+          "capability-matrix"
+        ],
+        "summary": "Capability matrix of community mods"
+      },
+      "mcp": {
+        "name": "capability_matrix",
+        "title": "Capability matrix of community mods",
+        "description": "Shows which community mods use which $ nouns and methods, and which events their hooks listen for, from a crawl of the most-starred mods on claudemod.com shipped with modsmith (names only, checked against the build its knowledge was written for). Without filters it gives each noun and event with the mods using it; filter by noun, event or mod for each mod's methods and events. Read a mod's code with mod_source(slug); search all of GitHub for a name with find_capability."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "noun": {
+            "description": "Keep mods that use a $ noun or method: \"ui\", \"$.ui\" or \"$.ui.toast\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "event": {
+            "description": "Keep mods that listen for an event, such as \"tool.call\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "mod": {
+            "description": "Keep mods whose slug contains this.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "matrix"
+          },
+          "build": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "filter": {
+            "type": "object",
+            "properties": {
+              "noun": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "event": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "noun",
+              "event",
+              "mod"
+            ],
+            "additionalProperties": false
+          },
+          "nouns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "mods": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "name",
+                "mods"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "mods": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "name",
+                "mods"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "mods": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "name",
+                "mods"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "repo": {
+                  "type": "string"
+                },
+                "sha": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "methods": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                }
+              },
+              "required": [
+                "slug",
+                "repo",
+                "sha",
+                "license",
+                "methods",
+                "events"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "build",
+          "filter",
+          "nouns",
+          "methods",
+          "events",
+          "total",
+          "rows",
+          "notice"
+        ]
+      }
+    },
+    {
+      "id": "mods.extract_technique",
+      "cli": {
+        "path": [
+          "mods",
+          "extract-technique"
+        ],
+        "summary": "Copy code from a mod, with attribution"
+      },
+      "mcp": {
+        "name": "extract_technique",
+        "title": "Copy code from a mod, with attribution",
+        "description": "Returns code from a mod's file, optionally a line range, under an attribution header: source URL at the commit, repository, author of the file's latest commit, and license. With no license the header says so: such code grants no reuse rights. GPL code makes the mod that copies it GPL."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "mod": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "A claudemod.com slug or a GitHub URL or owner/repo."
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "The file inside the mod folder."
+          },
+          "start_line": {
+            "description": "First line to copy.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "end_line": {
+            "description": "Last line to copy.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "mod",
+          "file"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "technique"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "author": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licenseWarning": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "copyleft"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warning": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fromLine": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "toLine": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "header": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "repo",
+          "path",
+          "commit",
+          "url",
+          "author",
+          "license",
+          "licenseWarning",
+          "warning",
+          "fromLine",
+          "toLine",
+          "header",
+          "code",
+          "page"
+        ]
+      }
+    },
+    {
+      "id": "github.login",
+      "cli": {
+        "path": [
+          "github",
+          "login"
+        ],
+        "summary": "Sign in to GitHub"
+      },
+      "mcp": {
+        "name": "github_login",
+        "title": "Sign in to GitHub",
+        "description": "[WRITE] Signs modsmith in to GitHub. With gh installed it returns the command to run in a terminal (an MCP server has no terminal of its own). Without gh, it starts GitHub's device flow with modsmith's OAuth App (or the one MODSMITH_GITHUB_CLIENT_ID names) and returns a code and a URL; call it again with check: true after entering the code. The token is saved in the macOS Keychain (or a 0600 file elsewhere) and never shown."
+      },
+      "policy": {
+        "access": "write",
+        "idempotent": false
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "check": {
+            "description": "Check whether the device-flow sign-in started earlier has finished.",
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "signin"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "signed-in",
+              "gh",
+              "device",
+              "pending",
+              "slow-down",
+              "done"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "login": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "userCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verificationUri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiresInSec": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "intervalSec": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "state",
+          "message",
+          "login",
+          "command",
+          "userCode",
+          "verificationUri",
+          "expiresInSec",
+          "intervalSec"
+        ]
+      }
+    },
+    {
+      "id": "api.lookup",
+      "cli": {
+        "path": [
+          "api",
+          "lookup"
+        ],
+        "summary": "Look up the live mod API"
+      },
+      "mcp": {
+        "name": "api_lookup",
+        "title": "Look up the live mod API",
+        "description": "Reads a name from the mod types of the Claude Code installed here, so the answer matches this build: a method (\"$.audio.play\"), a noun (\"$.ui\"), an event (\"tool.call\") or an exported type (\"PaneProps\"). Returns the declaration and its doc comment, tagged T1 with the build it came from. For a noun it also lists each method, marking those newer than modsmith's knowledge."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "A $ method or noun, an event name, or a type name."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "api"
+          },
+          "query": {
+            "type": "string"
+          },
+          "build": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "knowledgeBuild": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "method",
+                  "noun",
+                  "event",
+                  "type"
+                ]
+              },
+              "declaration": {
+                "type": "string"
+              },
+              "doc": {
+                "type": "string"
+              },
+              "drift": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "added"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "declaration",
+              "doc",
+              "drift"
+            ],
+            "additionalProperties": false
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "method",
+                    "noun",
+                    "event",
+                    "type"
+                  ]
+                },
+                "declaration": {
+                  "type": "string"
+                },
+                "doc": {
+                  "type": "string"
+                },
+                "drift": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "added"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "kind",
+                "declaration",
+                "doc",
+                "drift"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "query",
+          "build",
+          "knowledgeBuild",
+          "path",
+          "entry",
+          "methods",
+          "removed"
+        ]
+      }
+    },
+    {
+      "id": "api.drift",
+      "cli": {
+        "path": [
+          "api",
+          "drift"
+        ],
+        "summary": "Compare the mod API with modsmith's knowledge"
+      },
+      "mcp": {
+        "name": "api_drift",
+        "title": "Compare the mod API with modsmith's knowledge",
+        "description": "Compares the mod API names of the Claude Code installed here with the build modsmith's knowledge was written against: the $ nouns and methods, events and exported types added or removed since. Use it to tell whether an answer from kb_search may be out of date."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "drift"
+          },
+          "build": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "knowledgeBuild": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "build",
+          "knowledgeBuild",
+          "path",
+          "added",
+          "removed"
+        ]
+      }
+    }
+  ]
+}
