@@ -1,7 +1,7 @@
 {
   "name": "modsmith",
   "private": true,
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Build-time only. Installers run dist/, which bundles every dependency.",
   "type": "module",
   "engines": {

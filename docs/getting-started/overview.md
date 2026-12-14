@@ -49,7 +49,7 @@ Any fact rated `T4`, `T5`, `fragile`, or `undocumented` is flagged by `kb_search
 
 ```bash
 claude plugin marketplace add Helms-AI/marketplace
-claude plugin install modsmith@ryanhelms
+claude plugin install modsmith@helms-ai
 ```
 
 ### Local Development Checkout

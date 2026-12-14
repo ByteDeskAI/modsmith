@@ -1,11 +1,11 @@
 {
   "name": "modsmith",
   "displayName": "Modsmith",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "headline": "Check your mod against Claude Code",
   "summary": "Build a mod and check it against the version of Claude Code you use. Modsmith helps you spot API changes that could break it.",
   "marketplace": "Helms-AI/marketplace",
-  "marketplaceAlias": "ryanhelms",
+  "marketplaceAlias": "helms-ai",
   "repository": "https://github.com/Helms-AI/modsmith",
   "license": "MIT",
   "customDomain": "modsmith.helms.ai",
@@ -14,7 +14,7 @@
       "id": "claude",
       "label": "Claude Code",
       "harnessPrompt": "Add Helms-AI/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
-      "command": "claude plugin marketplace add Helms-AI/marketplace && claude plugin install modsmith@ryanhelms",
+      "command": "claude plugin marketplace add Helms-AI/marketplace && claude plugin install modsmith@helms-ai",
       "note": "Includes 10 topic skills, 2 agents, 17 MCP tools, 9 MCP App view URIs, and the Mod Studio pane (/mods)."
     },
     {
@@ -68,7 +68,7 @@
     {
       "title": "Install from Helms-AI/marketplace",
       "harnessPrompt": "Add Helms-AI/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
-      "command": "claude plugin marketplace add Helms-AI/marketplace && claude plugin install modsmith@ryanhelms"
+      "command": "claude plugin marketplace add Helms-AI/marketplace && claude plugin install modsmith@helms-ai"
     },
     {
       "title": "Check staged metadata and run offline plugin tests",
@@ -110,6 +110,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.2.5",
+      "date": "2026-12-14",
+      "summary": "Install commands use the helms-ai marketplace name."
+    },
     {
       "version": "0.2.4",
       "date": "2026-12-12",

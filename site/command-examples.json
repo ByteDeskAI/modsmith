@@ -1,5 +1,5 @@
 {
-  "claude plugin marketplace add Helms-AI/marketplace\nclaude plugin install modsmith@ryanhelms": "Add Helms-AI/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
+  "claude plugin marketplace add Helms-AI/marketplace\nclaude plugin install modsmith@helms-ai": "Add Helms-AI/marketplace to Claude Code.\nInstall Modsmith from that marketplace.",
   "NODE_AUTH_TOKEN=$(gh auth token) npm ci\nnpm run build          # Builds dist/{apps/mods.html,server.mjs,kb-index.json}\nnpm test               # typecheck + okf-check + check-deps + node --test + view vitest\nnpm run test:mod       # claude plugin validate --strict . && claude plugin test .\nnpm run build:worker   # node build.mjs --worker && wrangler deploy --dry-run\nnpm run dev:worker     # Local remote MCP Worker at http://127.0.0.1:8787/mcp\nnpm run check:rules    # Verify .rules/ projections are in sync": {
     "harnessPrompt": "Install the locked dependencies using my GitHub CLI credential privately.\nBuild the app, MCP server and knowledge index.\nRun the full test suite.\nValidate and test the Claude Code mod.\nBuild the Worker and check its deployment plan without publishing.\nStart the local MCP Worker.\nCheck rule synchronization.",
     "steps": [

@@ -2,6 +2,8 @@
 
 ## 2026-12-14
 
+- Version 0.2.5 uses the `helms-ai` marketplace name in install commands. The catalog was renamed from `ryanhelms`.
+
 - Added canonical `OperationSpec v1` (`operations.spec.json`) declaring all 17 `modsmith` MCP tools and a 5-layer conformance test gate ([Testing, Evals & Maintenance](development/testing-and-evals.md)) covering live stdio JSON-RPC TCK, golden schema/annotation parity, and `.mcp.json` launcher smoke testing.
 
 ## 2026-12-13

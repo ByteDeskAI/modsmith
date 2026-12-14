@@ -123,7 +123,7 @@ claude plugin marketplace add Helms-AI/marketplace
 ```
 
 ```bash
-claude plugin install modsmith@ryanhelms
+claude plugin install modsmith@helms-ai
 ```
 
 ## Develop
