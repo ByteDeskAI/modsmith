@@ -6,8 +6,8 @@ tags: [mods, ui, pane, ui.open]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T12:00:00Z"
+stale_after: "2027-03-15T12:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -21,6 +21,8 @@ sources:
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/reference.md
   - id: cc-2-1-337-examples
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/examples
+  - id: cc-2-1-345-types
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/types/claude-code.d.ts
   - id: claude-code-changelog
     resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
@@ -76,6 +78,8 @@ The hook reads where it sits from `e.props.placement`:[^cc-2-1-337-types]
 
 Treat any other value as `dock`. Draw a glance for `widget` and the full view otherwise, from the same state.
 
+In the `widget` seat, `e.props.anchoredEdges` lists the edges of the chat area the widget is anchored on: `["bottom", "right"]` in that corner, `["right"]` when stacked on another widget there, `[]` in the session rail. Align the drawing by it. It is absent in every other seat, and the hook runs again when it changes. Ignore any value other than `top`, `right`, `bottom` and `left`.[^cc-2-1-345-types]
+
 ## Closing
 
 The person closes a pane with its close mark, ctrl+x x, or Esc when it has `closeOnEscape`. Your code calls `$.ui.close({ id, value? })`. Every close raises `ui.close` with `e.origin.kind` of `plugin`, `person` or `unload`.[^cc-2-1-337-reference]
@@ -89,8 +93,14 @@ The person closes a pane with its close mark, ctrl+x x, or Esc when it has `clos
 - A `placement: "full"` pane could dock after a long wait until 2.1.335.[^claude-code-changelog]
 - `e.props.isPromptCovered` (since 2.1.323) is true while a dialog or a field takes keys the prompt would get.
 
+## Related
+
+- [Pane layout and scrolling](/ui/pane-layout.md)
+- [Port a web view or MCP App to a pane](/ui/pattern-port-web-view.md)
+
 [^cc-2-1-337-skill]: Claude Code 2.1.337, plugin-authoring SKILL.md, "From the ask to the shape".
 [^cc-2-1-337-types]: Claude Code 2.1.337, types/claude-code.d.ts: `ui.open`, `ui.panes` and `RenderPropsOf['Pane']`.
 [^cc-2-1-337-reference]: Claude Code 2.1.337, plugin-authoring reference.md, "Drawing: ui.render".
 [^cc-2-1-337-examples]: Claude Code 2.1.337, examples/pane.tsx.
+[^cc-2-1-345-types]: Claude Code 2.1.345, types/claude-code.d.ts: `RenderPropsOf['Pane']`, `anchoredEdges`.
 [^claude-code-changelog]: Claude Code changelog, 2.1.299, 2.1.305, 2.1.323, 2.1.333, 2.1.334 and 2.1.335.

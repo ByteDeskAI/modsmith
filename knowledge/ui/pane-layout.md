@@ -6,8 +6,8 @@ tags: [mods, ui, pane, layout, scroll, dialog]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T12:00:00Z"
+stale_after: "2027-03-15T12:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -17,6 +17,10 @@ sources:
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/reference.md
   - id: cc-2-1-337-types
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/types/claude-code.d.ts
+  - id: cc-2-1-345-reference
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/reference.md
+  - id: cc-2-1-345-types
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/types/claude-code.d.ts
   - id: claude-code-changelog
     resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
@@ -46,6 +50,14 @@ return (
 )
 ```
 
+Rules for the scrolling `Box`:[^cc-2-1-345-types][^cc-2-1-345-reference]
+
+- Set no height on it. It takes the rows the rest leaves.
+- Put nothing beside it, and keep the rest of the tree shorter than the pane.
+- Give one to a tree.
+- It scrolls on its own only in the terminal for now. Other surfaces scroll the whole tree.
+- Each `Box` around it ignores `height`, `minHeight`, `position`, `flexWrap` and its other children's percentage heights. A height set on a wrapper does nothing.
+
 To keep a table's rows aligned, wrap one `Text` per row in a `Box` with `overflowX="scroll"`. See [Elements by surface](/ui/elements-by-surface.md) for how each surface treats it.
 
 ## A pane as a dialog
@@ -65,7 +77,11 @@ Combine it with `wait: true` to get the answer back: `$.ui.close({ id, value })`
 - Right-aligned content drew under the close mark before 2.1.289. Size to `bodyColumns` anyway.[^claude-code-changelog]
 - `overflowY="scroll"` on a pane arrived in 2.1.337, as did tabs that keep their scroll place and a `+5 more` count for tabs that don't fit.[^claude-code-changelog]
 - A `Box` that scrolls may not sit inside a `Button`.[^cc-2-1-337-reference]
+- In 2.1.337 the types said to set no height on the scrolling `Box` "or around it". By 2.1.345 a height around it is ignored instead, along with `minHeight`, `position`, `flexWrap` and percentage heights. Do not size the scroll region through a wrapper.[^cc-2-1-337-types][^cc-2-1-345-types]
+- Where the pane sits changes its room. Read `e.props.placement` and, for a desktop widget, `e.props.anchoredEdges`; see [Pane](/ui/pane.md).
 
 [^cc-2-1-337-reference]: Claude Code 2.1.337, plugin-authoring reference.md, "Drawing: ui.render".
-[^cc-2-1-337-types]: Claude Code 2.1.337, types/claude-code.d.ts: `RenderPropsOf['Pane']`, `SiteScroll`.
+[^cc-2-1-337-types]: Claude Code 2.1.337, types/claude-code.d.ts: `RenderPropsOf['Pane']`, `SiteScroll` and `BoxProps.overflowY`.
+[^cc-2-1-345-reference]: Claude Code 2.1.345, plugin-authoring reference.md, "Drawing: ui.render": the scrolling `Box` (lines 214-217).
+[^cc-2-1-345-types]: Claude Code 2.1.345, types/claude-code.d.ts: `BoxProps.overflowY`.
 [^claude-code-changelog]: Claude Code changelog, 2.1.289, 2.1.290 and 2.1.337.

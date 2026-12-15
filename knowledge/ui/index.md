@@ -34,3 +34,7 @@ How a mod draws: the `ui.render` hook, its components, the elements each surface
 
 - [Pattern: a pane, a band fallback and a sign-off dialog (code-modernization)](/ui/pattern-multi-view-pane.md) - opening only as a sidebar, a band to bring the pane back, and a dialog pane.
 - [Pattern: a live view of long work (claude-security)](/ui/pattern-live-view.md) - a blitted Raster, an Svg elsewhere, and a band when the pane closes.
+
+## Porting
+
+- [Port a web view or MCP App to a pane](/ui/pattern-port-web-view.md) - import the DOM-free core, keep the store in an atom, and back each port with a `$` call.

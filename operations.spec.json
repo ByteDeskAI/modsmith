@@ -1648,7 +1648,7 @@
       "mcp": {
         "name": "api_lookup",
         "title": "Look up the live mod API",
-        "description": "Reads a name from the mod types of the Claude Code installed here, so the answer matches this build: a method (\"$.audio.play\"), a noun (\"$.ui\"), an event (\"tool.call\") or an exported type (\"PaneProps\"). Returns the declaration and its doc comment, tagged T1 with the build it came from. For a noun it also lists each method, marking those newer than modsmith's knowledge."
+        "description": "Reads a name from the mod types of the Claude Code installed here, so the answer matches this build: a method (\"$.audio.play\"), a noun (\"$.ui\"), an event (\"tool.call\"), a type, exported or not (\"McpConnectResult\"), a member path (\"RenderPropsOf.Pane\"), a global of a hooks module (\"structuredClone\") or a name from 'claude-code/testing' (\"mock\"). For a common host global a hooks module lacks (\"setTimeout\") it says so. Returns the declaration and its doc comment, tagged T1 with the build it came from. For a noun it also lists each method, marking those newer than modsmith's knowledge."
       },
       "policy": {
         "access": "read",
@@ -1662,7 +1662,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 120,
-            "description": "A $ method or noun, an event name, or a type name."
+            "description": "A $ method or noun, an event name, a type name (exported or not), a member path such as \"RenderPropsOf.Pane\", a global such as \"structuredClone\", or a test-kit name such as \"mock\"."
           }
         },
         "required": [
@@ -1707,7 +1707,11 @@
                   "method",
                   "noun",
                   "event",
-                  "type"
+                  "type",
+                  "member",
+                  "global",
+                  "testing",
+                  "not-global"
                 ]
               },
               "declaration": {
@@ -1753,7 +1757,11 @@
                     "method",
                     "noun",
                     "event",
-                    "type"
+                    "type",
+                    "member",
+                    "global",
+                    "testing",
+                    "not-global"
                   ]
                 },
                 "declaration": {
@@ -1818,7 +1826,7 @@
       "mcp": {
         "name": "api_drift",
         "title": "Compare the mod API with modsmith's knowledge",
-        "description": "Compares the mod API names of the Claude Code installed here with the build modsmith's knowledge was written against: the $ nouns and methods, events and exported types added or removed since. Use it to tell whether an answer from kb_search may be out of date."
+        "description": "Compares the mod API names of the Claude Code installed here with the build modsmith's knowledge was written against: the $ nouns and methods, events and top-level types (exported or not) added or removed since. Use it to tell whether an answer from kb_search may be out of date."
       },
       "policy": {
         "access": "read",
@@ -1863,6 +1871,16 @@
             "items": {
               "type": "string"
             }
+          },
+          "addedTotal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "removedTotal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         },
         "additionalProperties": false,

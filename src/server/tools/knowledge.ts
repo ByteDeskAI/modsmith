@@ -2,7 +2,8 @@ import { BundleNotFoundError, type Library } from "@helms-ai/okf";
 import { conceptPage } from "@helms-ai/okf/kb/answer";
 import * as z from "zod/v4";
 
-import { type RatingSource, isLead, ratingText } from "../kb/rating.ts";
+import { isNewerBuild } from "../api/version.ts";
+import { type Rating, type RatingSource, isLead, ratingText } from "../kb/rating.ts";
 import { READ_LOCAL, type Server, type TextResult, answer, clip, fit, refuse } from "./common.ts";
 
 export interface KnowledgeContext {
@@ -10,6 +11,8 @@ export interface KnowledgeContext {
   kb: { library(): Promise<Library> };
   ratings: RatingSource;
   now: () => Date;
+  /** The build of the live mod types, to flag concepts checked on an older one. Absent on the Worker, which has none. */
+  liveBuild?: () => Promise<string | null>;
 }
 
 const LEAD = "Lead, not fact: check it against the live build before relying on it.";
@@ -24,6 +27,19 @@ async function withLibrary(ctx: KnowledgeContext, fn: (lib: Library) => Promise<
   }
   return fn(lib);
 }
+
+/** The live build, or null when unknown; a failure to find it never fails a knowledge answer. */
+async function liveBuildOf(ctx: KnowledgeContext): Promise<string | null> {
+  if (!ctx.liveBuild) return null;
+  try {
+    return await ctx.liveBuild();
+  } catch {
+    return null;
+  }
+}
+
+/** True when the concept was checked on a build older than the live one. */
+const isBehind = (r: Rating, live: string | null): boolean => isNewerBuild(live, r.verifiedOn);
 
 export function registerKnowledge(server: Server, ctx: KnowledgeContext): void {
   server.registerTool(
@@ -45,13 +61,18 @@ export function registerKnowledge(server: Server, ctx: KnowledgeContext): void {
         const { hits, total } = lib.search(query, { limit: folder ? 200 : want });
         const kept = (folder ? hits.filter((h) => h.concept.id.startsWith(`${folder.replace(/\/$/, "")}/`)) : hits).slice(0, want);
         if (kept.length === 0) return answer(`Nothing in the mod knowledge matches "${query}"${folder ? ` in ${folder}/` : ""}. Try other words, or api_lookup for a name in the live types.`);
+        const live = await liveBuildOf(ctx);
         const rows: string[] = [];
+        let behind = 0;
         for (const [i, h] of kept.entries()) {
           const r = await ctx.ratings.of(h.concept);
+          if (isBehind(r, live)) behind++;
           rows.push(`${i + 1}. ${h.concept.id}: ${h.concept.title}`, `   ${ratingText(r)}${isLead(r) ? ` · ${LEAD}` : ""}`);
           if (h.concept.description) rows.push(`   ${clip(h.concept.description, 200)}`);
         }
-        return answer(fit([`${kept.length} of ${folder ? kept.length : total} matches for "${query}":`], rows, 7_000, ["Read one with kb_read(id)."]));
+        const head = [`${kept.length} of ${folder ? kept.length : total} matches for "${query}":`];
+        if (behind > 0) head.push(`${behind} of these were checked on an older build than the installed ${live}. Confirm names with api_lookup.`);
+        return answer(fit(head, rows, 7_000, ["Read one with kb_read(id)."]));
       }),
   );
 
@@ -74,7 +95,12 @@ export function registerKnowledge(server: Server, ctx: KnowledgeContext): void {
           return refuse(`No concept has the id "${id}".${near.length ? ` Did you mean: ${near.join(", ")}?` : " Find one with kb_search."}`);
         }
         const r = await ctx.ratings.of(c);
-        const before = [`Rating: ${ratingText(r)}`, ...(isLead(r) ? [LEAD] : [])];
+        const live = await liveBuildOf(ctx);
+        const before = [
+          `Rating: ${ratingText(r)}`,
+          ...(isBehind(r, live) ? [`Checked on ${r.verifiedOn}; installed ${live}. Confirm names with api_lookup.`] : []),
+          ...(isLead(r) ? [LEAD] : []),
+        ];
         return answer(conceptPage(lib, c, { now: ctx.now(), fromLine: from_line, before }).text);
       }),
   );

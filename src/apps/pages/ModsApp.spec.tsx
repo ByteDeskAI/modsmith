@@ -232,6 +232,14 @@ describe("ModsApp", () => {
     expect(host.calls.at(-1)).toEqual({ name: "api_lookup", arguments: { name: "tool.done" } });
   });
 
+  it("gives drift counts from the totals when the lists were cut", async () => {
+    const { el } = await mount(resultOf({ ...DRIFT, removedTotal: 40 }));
+    expect(el.textContent).toContain("2 added, 40 removed");
+    expect(el.textContent).toContain("39 more not shown");
+    expect(el.textContent).toContain("The tool's text answer gives the full counts.");
+    expect(el.textContent).not.toContain("Run api_drift");
+  });
+
   it("draws the compare table on its own", async () => {
     const { el } = await mount(resultOf(COMPARE));
     expect(el.querySelectorAll("th[scope=col]")).toHaveLength(3);

@@ -6,8 +6,8 @@ tags: [mods, api, ui, pane, dialog]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T14:00:00Z"
+stale_after: "2027-03-15T14:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -49,7 +49,7 @@ on("command.run", { command: "notes" }, async ($) => {
 | Call | Returns |
 | --- | --- |
 | `ask(question, labels \| { options, header, multiSelect })` | the label chosen, labels joined by commas, or text typed under "Other" |
-| `copy({ text, surface? })` | `{ isCopied: true }`, or `{ isCopied: false, reason }` |
+| `copy({ text, surface? })` | `{ isCopied: true }`, or `{ isCopied: false, reason }`; the reasons and the `ui.copy` event are in [$.ui status, toast, log, notify and copy](/api/ui-notices.md) |
 | `selection()` | `{ text, requestId? }`: what the person last selected, or `undefined` |
 | `scroll({ to, in?, block? })` | `{}` once it moved, or `{ deny }` |
 | `focus({ requestId, key })` | `{}` once the focus ring moved, or `{ deny }` |

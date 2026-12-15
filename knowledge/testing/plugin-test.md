@@ -6,8 +6,8 @@ tags: [mods, testing, plugin-test, cli]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T12:00:00Z"
+stale_after: "2027-03-15T12:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -19,6 +19,8 @@ sources:
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/types/claude-code.d.ts
   - id: cc-2-1-337-examples
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/examples
+  - id: cc-2-1-345-types
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/types/claude-code.d.ts
   - id: claude-code-changelog
     resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
@@ -76,6 +78,7 @@ The kit checks hooks and trees under each surface's rules, not any surface's pai
 - `tier('append')` at the top of a file loads the mod in that tier; `user` is the default.[^cc-2-1-337-types]
 - A test fails after 5000 ms unless it passes `timeoutMs`.[^cc-2-1-337-types]
 - `mock.clock`, `mock.store`, `mock.env` and `mock.session` answer those nouns from memory.[^cc-2-1-337-types]
+- `mock.clock(on, { now })` answers `$.clock` from a clock that moves only when the test calls `advance` or `set`. Its `now()` is what `$.clock.now()` resolves beneath the mod. For a fixed "now" under test, read time with `await $.clock.now()`, not `Date.now()`: the types do not say `mock.clock` changes `Date.now()`. See [$.clock](/api/clock.md).[^cc-2-1-345-types]
 
 The bundled `pane.test.tsx` and `menu.test.tsx` show full tests of a pane and a context menu.[^cc-2-1-337-examples]
 
@@ -94,5 +97,6 @@ The bundled `pane.test.tsx` and `menu.test.tsx` show full tests of a pane and a 
 
 [^cc-2-1-337-reference]: Claude Code 2.1.337, plugin-authoring reference.md: "Developing one".
 [^cc-2-1-337-types]: Claude Code 2.1.337, types/claude-code.d.ts: module `claude-code/testing`.
+[^cc-2-1-345-types]: Claude Code 2.1.345, types/claude-code.d.ts: `Mock.clock` and `MockClock` in `claude-code/testing`.
 [^cc-2-1-337-examples]: Claude Code 2.1.337, plugin-authoring examples.
 [^claude-code-changelog]: Claude Code changelog, 2.1.292 and 2.1.299.

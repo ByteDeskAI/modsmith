@@ -31,8 +31,8 @@ Each noun on `$`, the engine interface every hook receives: its methods with sig
 
 ## Showing things without drawing
 
-- [$.ui status, toast, log and notify](/api/ui-notices.md) - short messages from any hook.
-- [$.ui open, close, ask and the other pane calls](/api/ui-panes.md) - open and close panes, ask the person, clipboard and selection.
+- [$.ui status, toast, log, notify and copy](/api/ui-notices.md) - short messages from any hook, and copying text to a surface's clipboard.
+- [$.ui open, close, ask and the other pane calls](/api/ui-panes.md) - open and close panes, ask the person, selection, scroll and focus. For the clipboard, see ui-notices.
 - [$.ui.view, view state and key bindings](/api/ui-view-and-keys.md) - switch the view to an agent, `isScrolledBack`, and `ui.key`.
 - [$.audio: play clips and speak text](/api/audio.md) - sound clips and speech.
 - [$.theme: set and clear the session's theme](/api/theme.md) - one theme per session, set at `session.start`.

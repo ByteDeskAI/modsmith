@@ -1,5 +1,12 @@
 # Documentation Log
 
+## 2026-12-15
+
+- [MCP Tools & Views](reference/mcp-tools-and-views.md): `api_lookup` also takes unexported types, member paths (`RenderPropsOf.Pane`), hooks-module globals (`structuredClone`) and `claude-code/testing` names (`mock`), and says when a host global such as `setTimeout` is missing. `api_drift` compares all top-level types and reports full counts when a list is cut.
+- Documented step 3 of the live types search: `CLAUDE_CODE_PLUGIN_DIRS`, read from the process environment or the `env` block of `~/.claude/settings.json`. Types files with CRLF line endings now read correctly.
+- `kb_read` and `kb_search` add a note when a concept was checked on an older build than the one installed.
+- The knowledge bundle has 203 concepts: a new port pattern (`ui/pattern-port-web-view`) and three 2.1.345 sources.
+
 ## 2026-12-14
 
 - Version 0.2.5 uses the `helms-ai` marketplace name in install commands. The catalog was renamed from `ryanhelms`.

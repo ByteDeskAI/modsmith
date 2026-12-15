@@ -6,8 +6,8 @@ tags: [mods, anatomy, on, matcher]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T12:00:00Z"
+stale_after: "2027-03-15T12:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -16,6 +16,8 @@ sources:
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/types/claude-code.d.ts
   - id: cc-2-1-337-examples
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/examples
+  - id: cc-2-1-345-types
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/types/claude-code.d.ts
 ---
 
 # Matchers
@@ -52,6 +54,12 @@ Some events carry a `plugin` field set by the engine, such as a press on a mod's
 
 At `ui.render`, the `Ask` and `CommandRow` components are heard only when the matcher's `component` names them as a string, alone or in a list without `'*'`.[^cc-2-1-337-types]
 
+## Globs and ui.key
+
+A matcher narrows inputs, but the pattern before it picks the events. No glob or negation (`ui.*`, `*`, `!tool.*`) hears `tool.run` or takes a `ui.key`: name each event.[^cc-2-1-345-types]
+
+One exception: a glob or negation hears `ui.key` in a plugin the organization seats (`prepend` or `append`), and only for a key another hook names.[^cc-2-1-345-types]
+
 ## Pitfalls
 
 - `{ command: { startsWith: 'p4' } }` never matches a string. An object matcher is a partial of an object, not a string operation. Use a RegExp: `{ command: /^p4/ }`.[^cc-2-1-337-types]
@@ -64,3 +72,4 @@ At `ui.render`, the `Ask` and `CommandRow` components are heard only when the ma
 
 [^cc-2-1-337-types]: Claude Code 2.1.337, types/claude-code.d.ts: `Matcher` and `MatcherData`.
 [^cc-2-1-337-examples]: Claude Code 2.1.337, plugin-authoring examples: tool-call.ts.
+[^cc-2-1-345-types]: Claude Code 2.1.345, types/claude-code.d.ts: `On`.

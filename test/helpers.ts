@@ -70,6 +70,8 @@ export async function harness(
     exec?: Record<string, Partial<ExecResult>>;
     env?: Record<string, string>;
     types?: TypesFile | null;
+    /** Find the types file as the real server does (from env), instead of injecting `types`. */
+    liveTypes?: boolean;
     manifest?: ApiNames;
     capabilities?: Capabilities;
     spiHome?: string | null;
@@ -83,7 +85,7 @@ export async function harness(
     env: options.env ?? {},
     fetch,
     exec,
-    types: async () => options.types ?? null,
+    ...(options.liveTypes ? {} : { types: async () => options.types ?? null }),
     now: () => new Date("2026-12-08T12:00:00Z"),
     minGapMs: 0,
     // Never the real home folder: a saved sign-in and SPI config go to fresh temp paths.

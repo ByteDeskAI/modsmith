@@ -16,6 +16,8 @@ export interface ModsContext {
   manifest: ApiNames;
   /** The live types file, found fresh on each call. */
   types: () => Promise<TypesFile | null>;
+  /** The `claude` on PATH's version (`claude --version`); absent where there is no local CLI (the Worker). */
+  cliBuild?: () => Promise<string | null>;
   capabilities: Capabilities;
 }
 

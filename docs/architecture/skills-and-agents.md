@@ -1,18 +1,18 @@
 ---
 type: Architecture
 title: Skills, Agents & Knowledge Base
-description: Map of Modsmith's 10 topic skills, 2 read-only subagents, 199-concept OKF knowledge bundle, API manifest, and 42-mod capability matrix.
+description: Map of Modsmith's 10 topic skills, 2 read-only subagents, 203-concept OKF knowledge bundle, API manifest, and 42-mod capability matrix.
 status: stable
 tags: [architecture, skills, agents, knowledge-base, okf, capabilities]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-10T22:35:00Z"
-stale_after: "2027-06-10T00:00:00Z"
+  at: "2026-12-15T14:00:00Z"
+stale_after: "2027-06-15T14:00:00Z"
 ---
 
 # Skills, Agents & Knowledge Base
 
-Modsmith ships 10 topic skills under `skills/`, 2 read-only specialized agents under `agents/`, and a 199-concept OKF 0.2 knowledge bundle under `knowledge/`. All three are protected runtime plugin assets listed in `vendor.json` and surfaced read-only in this portal under the **Knowledge Base** and **Skills & Agents** mounts.
+Modsmith ships 10 topic skills under `skills/`, 2 read-only specialized agents under `agents/`, and a 203-concept OKF 0.2 knowledge bundle under `knowledge/`. All three are protected runtime plugin assets listed in `vendor.json` and surfaced read-only in this portal under the **Knowledge Base** and **Skills & Agents** mounts.
 
 ## Topic Skills (`skills/`)
 
@@ -42,7 +42,7 @@ Both agents are strictly read-only (`model: inherit`) and load deferred Modsmith
 
 ## Shipped OKF Knowledge Base (`knowledge/`)
 
-The `knowledge/` directory is a conformant OKF 0.2 bundle (validated in `npm test` via `node scripts/okf-check.mjs`) holding **199 concepts** across 11 domain folders:
+The `knowledge/` directory is a conformant OKF 0.2 bundle (validated in `npm test` via `node scripts/okf-check.mjs`) holding **203 concepts** across 11 domain folders:
 
 | Folder | Concepts | Focus |
 | :--- | ---: | :--- |

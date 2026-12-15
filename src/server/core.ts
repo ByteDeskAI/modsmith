@@ -39,6 +39,10 @@ export interface CoreParts {
   auth: GitHubAuth | null;
   manifest: ApiNames;
   types: () => Promise<TypesFile | null>;
+  /** The `claude` on PATH's version; only the local server has one. */
+  cliBuild?: () => Promise<string | null>;
+  /** The build of the live types file, for the knowledge tools' staleness note; only the local server has one. */
+  liveBuild?: () => Promise<string | null>;
   capabilities: Capabilities;
   now: () => Date;
   viewHtml: ViewHtml;
@@ -53,10 +57,15 @@ export interface CoreParts {
 export function createCoreServer(parts: CoreParts): McpServer {
   const { catalog, github } = parts;
   const server = new McpServer({ name: SERVER_NAME, version: parts.version }, { instructions: parts.instructions });
-  registerKnowledge(server, { kb: parts.kb, ratings: parts.ratings, now: parts.now });
+  registerKnowledge(server, { kb: parts.kb, ratings: parts.ratings, now: parts.now, ...(parts.liveBuild ? { liveBuild: parts.liveBuild } : {}) });
   registerCatalog(server, { catalog, github }, { codeSearch: parts.codeSearch });
   registerSource(server, { catalog, github });
   parts.more?.(server);
-  registerViews(server, { catalog, github, auth: parts.auth, manifest: parts.manifest, types: parts.types, capabilities: parts.capabilities }, parts.viewHtml, parts.views);
+  registerViews(
+    server,
+    { catalog, github, auth: parts.auth, manifest: parts.manifest, types: parts.types, ...(parts.cliBuild ? { cliBuild: parts.cliBuild } : {}), capabilities: parts.capabilities },
+    parts.viewHtml,
+    parts.views,
+  );
   return server;
 }

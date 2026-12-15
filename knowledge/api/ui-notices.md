@@ -1,13 +1,13 @@
 ---
 type: Reference
-title: "$.ui status, toast, log and notify"
-description: "The $.ui calls that show a short message without drawing: a status line, a toast, a transcript or debug line, a dialog notice, and a native notification."
+title: "$.ui status, toast, log, notify and copy"
+description: "The $.ui calls that show a short message without drawing: a status line, a toast, a transcript or debug line, a dialog notice and a native notification; and $.ui.copy, which puts text on a surface's clipboard."
 tags: [mods, api, ui, status, toast, notifications]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T14:00:00Z"
+stale_after: "2027-03-15T14:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -19,11 +19,15 @@ sources:
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/reference.md
   - id: cc-2-1-337-skill
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/SKILL.md
+  - id: cc-2-1-345-reference
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/reference.md
+  - id: cc-2-1-345-types
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/types/claude-code.d.ts
   - id: claude-code-changelog
     resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
 
-# $.ui status, toast, log and notify
+# $.ui status, toast, log, notify and copy
 
 These calls show a message with no `ui.render` hook. You can call them from any hook, and none starts a turn or reaches the model.[^cc-2-1-337-skill][^cc-2-1-337-reference]
 
@@ -57,6 +61,29 @@ on("turn.complete", async ($, e, next) => {
 
 `notify` runs the person's classic `Notification` hooks first, then their `preferredNotifChannel`. A failed send has `reason` `disabled`, `no-channel`, `no-surface` or `refused`. Channel `terminal_bell` means a bell alone, with no text shown.[^cc-2-1-337-reference]
 
+## Copy to the clipboard: `$.ui.copy`
+
+`$.ui.copy({ text, surface })` puts `text` on the clipboard of a surface the session draws on.[^cc-2-1-345-reference][^cc-2-1-345-types]
+
+- `surface` names which one. A press hook passes `e.surface`. Left out, it is the session's first surface.
+- On the terminal it uses the machine's clipboard tool and OSC 52. OSC 52 is not sent in a VTE terminal once the tool has started, nor ever to VTE before 0.53.
+- It resolves `{ isCopied: true }`, or `{ isCopied: false, reason }`.
+
+| `reason` | Means |
+| --- | --- |
+| `no-clipboard` | No clipboard tool ran and OSC 52 was not written, or a remote surface's app declined or was not asked. |
+| `unanswered` | An app was asked and none answered. The text may have landed. |
+| `no-surface` | Nothing is drawing (a `-p` run, the SDK), or the named surface is not attached. |
+| `refused` | A hook above the caller answered without copying. |
+
+These four reasons are the whole set.[^cc-2-1-345-types]
+
+The call is raised as the event `ui.copy`, carrying the target `surface`, so another hook may rewrite, refuse or take it.[^cc-2-1-345-reference]
+
+```tsx
+<Button key="copy-path" onPress={press => $.ui.copy({ text: path, surface: press.surface })}>Copy path</Button>
+```
+
 ## Limits
 
 - The terminal draws the first 2000 characters of a status, toast or log line; a remote surface draws 10000.[^cc-2-1-337-types]
@@ -73,4 +100,6 @@ on("turn.complete", async ($, e, next) => {
 [^cc-2-1-337-types]: Claude Code 2.1.337 `types/claude-code.d.ts`.
 [^cc-2-1-337-reference]: Claude Code 2.1.337 `reference.md`.
 [^cc-2-1-337-skill]: Claude Code 2.1.337 `SKILL.md`.
+[^cc-2-1-345-reference]: Claude Code 2.1.345 `reference.md`: `$.ui.copy`.
+[^cc-2-1-345-types]: Claude Code 2.1.345 `types/claude-code.d.ts`: `$.ui.copy`, `UiCopyArgs` and `UiCopyResult`.
 [^claude-code-changelog]: Claude Code changelog.

@@ -9,6 +9,9 @@ Every source the bundle cites, one concept each, with its tier.
 - [Claude Code 2.1.337: plugin-authoring look.md](/sources/cc-2-1-337-look.md)
 - [Claude Code 2.1.337: types/claude-code.d.ts](/sources/cc-2-1-337-types.md)
 - [Claude Code 2.1.337: plugin-authoring examples](/sources/cc-2-1-337-examples.md)
+- [Claude Code 2.1.345: plugin-authoring reference.md](/sources/cc-2-1-345-reference.md)
+- [Claude Code 2.1.345: types/claude-code.d.ts](/sources/cc-2-1-345-types.md)
+- [Claude Code 2.1.345: plugin-authoring examples](/sources/cc-2-1-345-examples.md)
 
 ## T2: official docs and changelog
 

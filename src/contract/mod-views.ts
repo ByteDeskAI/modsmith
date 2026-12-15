@@ -224,7 +224,8 @@ export type SignInData = z.infer<typeof signInDataSchema>;
 
 export const apiEntrySchema = z.object({
   name: z.string(),
-  kind: z.enum(["method", "noun", "event", "type"]),
+  /** "member" is a path into a type; "testing" a name of 'claude-code/testing'; "not-global" a host global a hooks module lacks. */
+  kind: z.enum(["method", "noun", "event", "type", "member", "global", "testing", "not-global"]),
   declaration: z.string(),
   doc: z.string(),
   /** "added" when the installed build has it and modsmith's knowledge does not. */
@@ -255,6 +256,10 @@ export const driftDataSchema = z.object({
   path: z.string(),
   added: z.array(z.string()),
   removed: z.array(z.string()),
+  /** Set when `added` was cut to fit the view: how many there are in all. */
+  addedTotal: z.number().int().nonnegative().optional(),
+  /** Set when `removed` was cut to fit the view: how many there are in all. */
+  removedTotal: z.number().int().nonnegative().optional(),
 });
 export type DriftData = z.infer<typeof driftDataSchema>;
 

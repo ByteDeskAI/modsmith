@@ -6,8 +6,8 @@ tags: [mods, api, ui, view, keys]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T12:00:00Z"
+stale_after: "2027-03-15T12:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -17,6 +17,8 @@ sources:
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/types/claude-code.d.ts
   - id: cc-2-1-337-reference
     resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337#plugin-authoring/reference.md
+  - id: cc-2-1-345-types
+    resource: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.345#plugin-authoring/types/claude-code.d.ts
   - id: claude-code-changelog
     resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
@@ -56,9 +58,10 @@ Called before `next`, `$.ui.open`, `$.ui.ask`, `$.ui.view` and a `$.ui.scroll` t
 ## Pitfalls
 
 - Keep a band's height and a cell's width the same whether scrolled back or not; a size change moves the foot.[^cc-2-1-337-reference]
-- `ui.key` is heard only by its exact name; `ui.*` and `*` do not hear it. It is not raised while the engine shows its own dialog, menu or search, nor for Ctrl+C, Ctrl+D, Ctrl+Z or pastes.[^cc-2-1-337-reference]
+- `ui.key` is heard only by its exact name; `ui.*` and `*` do not hear it, except in a plugin the organization seats (`prepend` or `append`), for a key another hook names.[^cc-2-1-345-types] It is raised in the terminal only, never in a full pane, so give every key action a Button too; see [Key chords with ui.key](/ui/ui-key.md).[^cc-2-1-345-types] It is not raised while the engine shows its own dialog, menu or search, nor for Ctrl+C, Ctrl+D, Ctrl+Z or pastes.[^cc-2-1-337-reference]
 - `claude plugin validate` warns that a `ui.key` hook may take Enter in the prompt box unless its matcher leaves that key out with strings.[^cc-2-1-337-reference]
 
 [^cc-2-1-337-types]: Claude Code 2.1.337 `types/claude-code.d.ts`.
 [^cc-2-1-337-reference]: Claude Code 2.1.337 `reference.md`.
+[^cc-2-1-345-types]: Claude Code 2.1.345 `types/claude-code.d.ts`: `On` and `'ui.key'`.
 [^claude-code-changelog]: Claude Code changelog.

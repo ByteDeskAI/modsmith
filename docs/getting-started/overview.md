@@ -6,8 +6,8 @@ status: stable
 tags: [overview, modsmith, claude-code, mods, okf, source-tiers]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-13T22:08:00Z"
-stale_after: "2027-06-13T22:08:00Z"
+  at: "2026-12-15T14:00:00Z"
+stale_after: "2027-06-15T14:00:00Z"
 ---
 
 # Modsmith Overview
@@ -16,7 +16,7 @@ stale_after: "2027-06-13T22:08:00Z"
 
 Modsmith combines five layers:
 
-1. **Curated OKF 0.2 Knowledge Base (`knowledge/`)** — 199 source-rated concepts across 11 folders (`anatomy`, `events`, `api`, `ui`, `look`, `state`, `community`, `testing`, `sharing`, `versions`, `sources`), mounted read-only in this portal's **Knowledge Base** bundle.
+1. **Curated OKF 0.2 Knowledge Base (`knowledge/`)** — 203 source-rated concepts across 11 folders (`anatomy`, `events`, `api`, `ui`, `look`, `state`, `community`, `testing`, `sharing`, `versions`, `sources`), mounted read-only in this portal's **Knowledge Base** bundle.
 2. **Local stdio MCP Server (`modsmith`)** — 17 MCP tools and 9 interactive MCP App view URIs (`ui://mods/<view>/v1`) covering knowledge search, live installed Claude Code type inspection (`api_lookup`, `api_drift`), `claudemod.com` discovery, GitHub code search, license-aware code reuse, scaffolding, strict validation, and GitHub sign-in.
 3. **Mod Studio (`hooks/register.tsx`)** — Modsmith ships as a Claude Code mod itself, adding the 5-tab `/mods` pane, 4 slash commands, a session status line, and automatic post-edit `validate_mod` checks.
 4. **10 Topic Skills & 2 Agents (`skills/`, `agents/`)** — Guided workflows and read-only research/review subagents mounted read-only in this portal's **Skills & Agents** bundle.

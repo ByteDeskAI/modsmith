@@ -6,8 +6,8 @@ status: stable
 tags: [development, testing, evals, pre-commit, maintenance, ci]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-13T22:08:00Z"
-stale_after: "2027-06-13T22:08:00Z"
+  at: "2026-12-15T14:00:00Z"
+stale_after: "2027-06-15T14:00:00Z"
 ---
 
 # Testing, Evals & Maintenance
@@ -69,7 +69,7 @@ The updater reads `orgDeps.dirs` from `site/deploy.config.json` and checks eligi
 `npm test` runs five stages in sequence:
 
 1. `npm run typecheck` — Checks root `tsconfig.json` and `src/apps/tsconfig.json`.
-2. `node scripts/okf-check.mjs` — Validates the 199-concept `knowledge/` bundle with `@helms-ai/okf`.
+2. `node scripts/okf-check.mjs` — Validates the 203-concept `knowledge/` bundle with `@helms-ai/okf`.
 3. `node scripts/check-deps.mjs` — Confirms every locked dependency comes solely from `registry.npmjs.org` or `@helms-ai/*` on `npm.pkg.github.com` (pass `--fresh` with `NODE_AUTH_TOKEN` to test a clean clone + `npm ci` + `npm run build`).
 4. `node --test test/*.spec.ts` — Runs all offline server, auth, catalog, net, view, Worker, and deterministic eval suites.
 5. `vitest run --config src/apps/vite.config.ts` — Tests the single-file React MCP App views.

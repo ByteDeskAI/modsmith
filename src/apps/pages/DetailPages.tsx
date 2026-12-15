@@ -184,18 +184,25 @@ export function ApiPage({ data, act }: { data: ApiData; act: Actions }) {
 /** "event tool.call" → "tool.call"; "type Clip" → "Clip"; "$.ui.toast" stays. */
 const lookupName = (item: string): string => item.replace(/^(event|type) /, "");
 
+/** "12 more not shown here. …" when a drift list was cut to fit the view; null when it is whole. */
+const moreOf = (shown: number, total: number | undefined): string | null => (total !== undefined && total > shown ? `${total - shown} more not shown here. The tool's text answer gives the full counts.` : null);
+
 export function DriftPage({ data, act }: { data: DriftData; act: Actions }) {
   const none = data.added.length === 0 && data.removed.length === 0;
+  const added = data.addedTotal ?? data.added.length;
+  const removed = data.removedTotal ?? data.removed.length;
+  const moreAdded = moreOf(data.added.length, data.addedTotal);
+  const moreRemoved = moreOf(data.removed.length, data.removedTotal);
   return (
     <>
       <Heading sub={`modsmith's knowledge: ${data.knowledgeBuild ?? "unknown"} · installed: ${data.build ?? "unknown build"}`}>API drift</Heading>
       {none ? (
         <p className={s.prose} role="status">
-          No drift: every $ noun, method, event and exported type matches.
+          No drift: every $ noun, method, event and top-level type matches.
         </p>
       ) : (
         <>
-          <Callout title={`${data.added.length} added, ${data.removed.length} removed`}>Concepts that name a removed item may be out of date.</Callout>
+          <Callout title={`${added} added, ${removed} removed`}>Concepts that name a removed item may be out of date.</Callout>
           <h3 className={s.section}>Added in this build</h3>
           <div className={s.row}>
             {data.added.map((a) => (
@@ -204,6 +211,7 @@ export function DriftPage({ data, act }: { data: DriftData; act: Actions }) {
               </Button>
             ))}
             {data.added.length === 0 ? <span className={s.muted}>None</span> : null}
+            {moreAdded ? <span className={s.muted}>{moreAdded}</span> : null}
           </div>
           <h3 className={s.section}>Removed since modsmith's knowledge</h3>
           <div className={s.row}>
@@ -213,6 +221,7 @@ export function DriftPage({ data, act }: { data: DriftData; act: Actions }) {
               </Pill>
             ))}
             {data.removed.length === 0 ? <span className={s.muted}>None</span> : null}
+            {moreRemoved ? <span className={s.muted}>{moreRemoved}</span> : null}
           </div>
         </>
       )}

@@ -3,7 +3,7 @@ import type { ViewHtml } from "@helms-ai/mcp-kit/apps";
 import { createKnowledgeBase } from "@helms-ai/okf/kb/knowledge-base";
 
 import shippedManifest from "../api/manifest.json" with { type: "json" };
-import { type ApiNames, type TypesFile, loadTypes } from "./api/types.ts";
+import { type ApiNames, type TypesFile, findTypesFile, loadTypes } from "./api/types.ts";
 import { Catalog } from "./catalog/client.ts";
 import { SERVER_NAME, createCoreServer } from "./core.ts";
 import { type Exec, realExec } from "./exec.ts";
@@ -89,6 +89,11 @@ export function createServer(options: ServerOptions): McpServer {
     return build;
   };
   const types = options.types ?? (async () => loadTypes({ env, build: await claudeBuild() }));
+  // The build alone, without reading the 1 MB file, unless a test hands the file in.
+  const injected = options.types;
+  const liveBuild = injected
+    ? async (): Promise<string | null> => (await injected())?.build ?? null
+    : async (): Promise<string | null> => (await findTypesFile({ env, build: await claudeBuild() }))?.build ?? null;
 
   return createCoreServer({
     version: typeof __MODSMITH_VERSION__ === "string" ? __MODSMITH_VERSION__ : "dev",
@@ -100,6 +105,8 @@ export function createServer(options: ServerOptions): McpServer {
     auth,
     manifest: options.manifest ?? (shippedManifest as ApiNames),
     types,
+    cliBuild: claudeBuild,
+    liveBuild,
     capabilities: options.capabilities ?? SHIPPED_CAPABILITIES,
     now,
     viewHtml: options.viewHtml ?? appHtml(),

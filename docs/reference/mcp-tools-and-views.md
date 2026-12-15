@@ -6,8 +6,8 @@ status: stable
 tags: [reference, mcp, tools, views, scaffold, api-lookup]
 generated:
   by: process:code-to-docs-audit
-  at: "2026-12-12T20:25:00Z"
-stale_after: "2027-06-12T20:25:00Z"
+  at: "2026-12-15T14:00:00Z"
+stale_after: "2027-06-15T14:00:00Z"
 ---
 
 # MCP Tools & Views
@@ -18,15 +18,15 @@ The `modsmith` MCP server exposes **17 tools** across 6 groups in local stdio mo
 
 | Tool | Inputs | Scope | Purpose |
 | :--- | :--- | :--- | :--- |
-| `kb_search` | `query` (required), `folder?` (`anatomy`, `events`, `api`, `ui`, `look`, `state`, `community`, `testing`, `sharing`, `versions`, `sources`), `limit?` (`1`–`20`, default `8`) | Local & Remote | Searches the shipped OKF `knowledge/` bundle; each hit prints its tier (`T1`–`T5`), stability, `verified_on` build, and a lead notice for `T4`/`T5`/`fragile`/`undocumented` entries. |
-| `kb_read` | `id` (required, e.g. `"api/audio"`), `from_line?` (`>= 1`) | Local & Remote | Reads one concept with its rating header, sources, and incoming/outgoing links, paginated by `from_line`. |
+| `kb_search` | `query` (required), `folder?` (`anatomy`, `events`, `api`, `ui`, `look`, `state`, `community`, `testing`, `sharing`, `versions`, `sources`), `limit?` (`1`–`20`, default `8`) | Local & Remote | Searches the shipped OKF `knowledge/` bundle; each hit prints its tier (`T1`–`T5`), stability, `verified_on` build, and a lead notice for `T4`/`T5`/`fragile`/`undocumented` entries. Locally, when a live types file is found, it also says once how many hits were checked on an older build than the installed one. |
+| `kb_read` | `id` (required, e.g. `"api/audio"`), `from_line?` (`>= 1`) | Local & Remote | Reads one concept with its rating header, sources, and incoming/outgoing links, paginated by `from_line`. Locally, when a live types file is found, it notes a concept checked on an older build than the installed one. |
 
 ## Live API Tools
 
 | Tool | Inputs | Scope | Purpose |
 | :--- | :--- | :--- | :--- |
-| `api_lookup` | `name` (required: `$.noun.method`, `$.noun`, event like `"tool.call"`, or exported type like `"PaneProps"`) | Local only | Reads the declaration and doc comment directly from your installed Claude Code types (`T1`), lists all methods for a noun, and marks items added or removed since `src/api/manifest.json`. |
-| `api_drift` | *(none)* | Local only | Compares your installed build's `$` nouns, methods, events, and exported types against `src/api/manifest.json` (`2.1.337`) and lists every addition and removal. |
+| `api_lookup` | `name` (required: `$.noun.method`, `$.noun`, an event like `"tool.call"`, a type exported or not like `"McpConnectResult"`, a member path like `"RenderPropsOf.Pane"`, a hooks-module global like `"structuredClone"`, or a `claude-code/testing` name like `"mock"`) | Local only | Reads the declaration and doc comment directly from your installed Claude Code types (`T1`), lists all methods for a noun, and marks items added or removed since `src/api/manifest.json`. A type over 40 lines is cut, with the member paths to ask for. For a common host global a hooks module lacks (`"setTimeout"`), it says so. |
+| `api_drift` | *(none)* | Local only | Compares your installed build's `$` nouns, methods, events, and top-level types (exported or not) against `src/api/manifest.json` (`2.1.337`). The text answer gives full counts and up to 60 names per list; the view shows as many as fit and the counts of the rest. |
 
 ### Live Types Discovery Order (`src/server/api/types.ts`)
 
@@ -34,7 +34,10 @@ The `modsmith` MCP server exposes **17 tools** across 6 groups in local stdio mo
 
 1. `MODSMITH_TYPES_FILE` environment variable (direct file override).
 2. `<tmp>/claude-<uid>/bundled-skills/<build>/<hash>/plugin-authoring/types/claude-code.d.ts` (matching `claude --version` first, else the newest build).
-3. `~/.claude/dev-mods/<session>/<mod>/.claude-plugin/types/claude-code/index.d.ts`.
+3. `<folder>/.claude-plugin/types/claude-code/index.d.ts` in each `CLAUDE_CODE_PLUGIN_DIRS` folder. The variable is read from the process environment, else from the `env` block of `~/.claude/settings.json`. A leading `~/` or `~\` means the home folder.
+4. `~/.claude/dev-mods/<session>/<mod>/.claude-plugin/types/claude-code/index.d.ts`.
+
+The build comes from the file's first line (`// Written by Claude Code <build>.`), else its folder, else `claude --version`. When the types build and the `claude` on PATH differ, both tools say so. Types files with CRLF line endings read the same as LF.
 
 If no file exists yet, load Claude Code's bundled `plugin-authoring` skill once in a session or point `MODSMITH_TYPES_FILE` at a local types snapshot.
 

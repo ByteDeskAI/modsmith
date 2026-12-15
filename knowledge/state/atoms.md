@@ -6,8 +6,8 @@ tags: [mods, state, atoms, ui]
 status: draft
 generated:
   by: "process:claude-opus-5-5"
-  at: "2026-12-08T23:30:00Z"
-stale_after: "2027-03-08T23:30:00Z"
+  at: "2026-12-15T12:00:00Z"
+stale_after: "2027-03-15T12:00:00Z"
 source_tier: T1
 stability: stable
 verified_on: "2.1.337"
@@ -83,7 +83,10 @@ const open = await read($, memberOf(isOpen, e))
 - `plugin` and `key` must be literals in source. Only a family member's `id` may be computed[^cc-2-1-337-types].
 - 2.1.337 fixed a bug where a press or typed text was lost if the mod redrew while a hook was still running[^claude-code-changelog].
 
-Related: [`$.state` in a session](/state/session-state.md).
+## Related
+
+- [`$.state` in a session](/state/session-state.md)
+- [Port a web view or MCP App to a pane](/ui/pattern-port-web-view.md)
 
 [^cc-2-1-337-types]: [Claude Code 2.1.337: types/claude-code.d.ts](/sources/cc-2-1-337-types.md)
 [^cc-2-1-337-reference]: [Claude Code 2.1.337: plugin-authoring reference.md](/sources/cc-2-1-337-reference.md)
