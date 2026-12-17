@@ -24,7 +24,7 @@
     "site:test": "npm --prefix site run typecheck && npm --prefix site test && npm --prefix site run build"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/ext-apps": "2.1.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@helms-ai/mcp-kit": "0.2.0",
     "@helms-ai/okf": "0.1.4",
