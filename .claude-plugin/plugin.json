@@ -1,11 +1,11 @@
 {
   "name": "modsmith",
   "version": "0.2.5",
-  "description": "Build Claude Code mods: rated knowledge of every mod API and community hack, live search of claudemod.com and GitHub, code reuse with attribution, and a Mod Studio pane.",
+  "description": "ByteDeskAI · Modsmith — Explore Claude Code mod capabilities and check them against the installed version.",
   "author": {
     "name": "ryanhelms"
   },
-  "repository": "https://github.com/Helms-AI/modsmith",
+  "repository": "https://github.com/ByteDeskAI/modsmith",
   "license": "MIT",
   "keywords": [
     "mods",
